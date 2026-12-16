@@ -1,0 +1,13 @@
+Name,Hour,Clock,KeyLight,Palette,PatternIntensity,Deformation,CreatureNature,Scale
+Hour01,1,18:00,"Low sun through sash bars, ~3,500 K",Historical Morris / Veterans,0.1,None,Dove at window,Chamber
+Hour02,2,19:00,"Blue hour + first candle 1,850 K","Historical, cooled",0.2,Fabric breathes,Crow on sill,Chamber
+Hour03,3,20:00,"Chandelier gas 2,000 K, stencils ripple",Peacock blue / gold,0.3,Wallpaper ripple,Ivy twitches,Chamber
+Hour04,4,21:00,Fire + chandelier,Blue-on-gold inversion,0.4,Frieze medallions animate,Snake under bed,Chamber +10%
+Hour05,5,22:00,"Fire dominant, windows black",Moorish turquoise / cobalt,0.5,Tile lustre flows,Roots through hearth,Expanding
+Hour06,6,23:00,Moon through glowing opalescent glass,Thought-Forms rose / blue,0.6,Carpet recursion,Crow on gallery,Hall
+Hour07,7,00:00,Single candle in a dark hall,Black / gold,0.7,"Gallery appears, columns multiply",Ivy on columns,Full hall
+Hour08,8,01:00,Magic-lantern beam,Lantern slides,0.8,Phantasmagoria on walls,Snake in pattern,Full hall
+Hour09,9,02:00,Coloured flashing sources,Queen scale + complementaries,1.0,"Outlines vibrate, Tarot chess",Tree inside,Rooms within rooms
+Hour10,10,03:00,"One bare carbon bulb ~2,200 K",Yellow Wallpaper yellow / black,0.8,"Figure behind the pattern, peeling",Roots heave floor,Contracting
+Hour11,11,04:00,"Bulb fails, embers only",Russet / olive / citrine,0.5,Furniture grows,Snake sheds on pillow,Chamber
+Hour12,12,05:00-06:00,"Grey dawn, pale gold","Faded, foxed, historical",0.1,Shrinks to waking cell,Dove released,Waking cell → reset

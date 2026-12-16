@@ -1,0 +1,17 @@
+# Unreal generated
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.VC.db
+*.suo
+.codex/
+*.bak*
+
+# Content: whitelist. Only the rebuild is versioned.
+# Old level + its assets (11.5 GB) and Fab packs are protected by dated backups instead.
+Content/*
+!Content/Hiat/
+!Content/Python/
