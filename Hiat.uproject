@@ -90,7 +90,7 @@
 		},
 		{
 			"Name": "ConsoleToolset",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "CustomDetailsView",
@@ -179,7 +179,7 @@
 		},
 		{
 			"Name": "MetaHumanCalibrationProcessingToolset",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "MetaHumanGenerator",
