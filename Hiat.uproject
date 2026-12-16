@@ -138,7 +138,7 @@
 		},
 		{
 			"Name": "HairCardGenerator",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "HairModelingToolset",
@@ -163,7 +163,7 @@
 		},
 		{
 			"Name": "LearningAgents",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "MassAI",
@@ -289,11 +289,11 @@
 		},
 		{
 			"Name": "Tensorboard",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "MLflow",
-			"Enabled": true
+			"Enabled": false
 		},
 		{
 			"Name": "MaterialEditorTests",
