@@ -15,3 +15,12 @@ Saved/
 Content/*
 !Content/Hiat/
 !Content/Python/
+
+# World Partition external actors/objects of the rebuild maps only
+!Content/__ExternalActors__/
+Content/__ExternalActors__/*
+!Content/__ExternalActors__/Hiat/
+!Content/__ExternalObjects__/
+Content/__ExternalObjects__/*
+!Content/__ExternalObjects__/Hiat/
+
