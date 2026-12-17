@@ -52,7 +52,7 @@ fc.set_editor_property("enable_volumetric_fog", True)
 fc.set_editor_property("fog_density", 0.002)
 
 # Chandelier: 8 gas jets x 16 cd at 2,000 K, hoop at 2.7-2.9 m over the floor table
-ch = spawn(unreal.PointLight, "WL_Chandelier", (500, 490, 285))
+ch = spawn(unreal.PointLight, "WL_Chandelier", (560, 360, 285))
 cc = ch.get_component_by_class(unreal.PointLightComponent)
 cc.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
 cc.set_editor_property("intensity", 128.0)
@@ -61,7 +61,7 @@ cc.set_editor_property("source_radius", 60.0)
 kelvin(cc, 2000)
 
 # Coal fire in the grate opening
-fi = spawn(unreal.PointLight, "WL_Fire", (500, 45, 40))
+fi = spawn(unreal.PointLight, "WL_Fire", (955, 450, 40))
 fic = fi.get_component_by_class(unreal.PointLightComponent)
 fic.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
 fic.set_editor_property("intensity", 60.0)
