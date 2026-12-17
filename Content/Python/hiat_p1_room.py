@@ -86,16 +86,8 @@ for nm, z0, z1, d in (("Skirting",0,22,3),("PictureRail",596,606,4),("Cornice",8
 for i in range(0, len(xs), 2):
     box(f"S_Skirting{i//2}", (max(xs[i],X0), Y1-3, 0), (min(xs[i+1],X1), Y1, 22), WOOD, "Room/Trim")
 
-# Fireplace on the east wall, centred on the room's depth, at the old level's full scale (x100: 3.3 m wide, 4.9 m tall).
-# Mesh is in metres; its front faces local +X and local X=0 is the wall plane, so yaw 180 faces it west into the room.
-fp = unreal.load_asset("/Game/Project/Architecture/Fireplace/Meshes/SM_spkamindet_obj")
-if fp:
-    FP_S = 100.0
-    bb = fp.get_bounding_box()
-    cy = (bb.min.y + bb.max.y) / 2.0 * FP_S          # local Y centre, flips with yaw 180
-    a = eas.spawn_actor_from_object(fp, unreal.Vector(X1 - 2, 895 + cy, -bb.min.z * FP_S), unreal.Rotator(0, 0, 180))
-    a.set_actor_scale3d(unreal.Vector(FP_S, FP_S, FP_S))
-    a.set_actor_label("Fireplace"); a.tags=[unreal.Name(TAG)]; a.set_folder_path("Room/Fireplace"); n[0]+=1
+# Fireplace on the east wall: hiat_p1_fireplace.py (also re-runnable on its own)
+exec(open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()) + "Python/hiat_p1_fireplace.py").read())
 
 # inherited white smoke puffs read as a blob in the bigger room: hide them
 for a in eas.get_all_level_actors():

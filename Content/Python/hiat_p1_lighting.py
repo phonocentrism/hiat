@@ -1,4 +1,6 @@
 # Hiat P1 lighting pass. Re-runnable: inherited lights are set to absolute spots, HIAT_LIGHT spawns are rebuilt.
+# Call modify() before moving an existing actor from Python: set_actor_location alone does not dirty its
+# external package, so the save skips it and the old spot comes back on reload (17 Dec: the candle flame did).
 import unreal, json
 TAG = "HIAT_LIGHT"
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -21,6 +23,7 @@ if sp and sp.get_actor_location().length() < 1.0:
 for i, x in enumerate((560.0, 1040.0, 1520.0), start=1):
     a = by.get("Key_WindowSky_%d" % i)
     if a:
+        a.modify()
         a.set_actor_location_and_rotation(V(x, 1600.0, 355.0), R(0, 0, -90), False, False)
         c = a.get_component_by_class(unreal.RectLightComponent)
         c.set_editor_property("source_width", 220.0); c.set_editor_property("source_height", 560.0)
@@ -35,17 +38,21 @@ stick.set_actor_scale3d(V(S, S, S)); tagit(stick, "Table_Candlestick", "Props/Ta
 tip = TOP + (bb.max.z - bb.min.z) * S
 fl = by.get("FX_CandleFlame_Hero")
 if fl:
+    fl.modify()
     fl.set_actor_location(V(CX, CY, tip + 1.0), False, False)
     for comp in fl.get_components_by_class(unreal.StaticMeshComponent):
-        if comp.get_name() == "GlowCard":  # the old glow shell read as a glass egg around the flame
-            comp.set_relative_scale3d(V(0.45, 0.45, 0.45))
+        if comp.get_name() == "GlowCard":  # the glow shell read as a glass egg around the flame, even scaled down:
+            comp.modify()                  # hidden; the flame card, the practical light and bloom carry the candle
+            comp.set_visibility(False)
 pl = by.get("Practical_TableCandles")
-if pl: pl.set_actor_location(V(CX, CY, tip + 4.0), False, False)
+if pl:
+    pl.modify(); pl.set_actor_location(V(CX, CY, tip + 4.0), False, False)
 log["candle_tip"] = round(tip, 1)
 
-# embers into the fireplace on the east wall (front at X~1821, centred Y 895)
+# embers into the fireplace on the east wall (hiat_p1_fireplace.py: wall plane X 1878, front X ~1831, centred Y 895)
 em = by.get("Practical_FireplaceEmbers")
-if em: em.set_actor_location(V(1850.0, 895.0, 28.0), False, False)
+if em:
+    em.modify(); em.set_actor_location(V(1856.0, 895.0, 24.0), False, False)
 
 # sunbeam glints and room motes read as stars; old fog puffs and floor mist doubled the haze. Hide them (component visibility, saved).
 for lab in ("FX_SunbeamDust_1", "FX_SunbeamDust_2", "FX_SunbeamDust_3", "FX_RoomFogPuffs", "FX_FloorMist", "FX_RoomDustMotes"):
@@ -91,3 +98,6 @@ if old_pp:
             e.set_editor_property("weight", 0.0); log["visual_aura_weight"] = 0.0
     wb.set_editor_property("array", arr); ps.set_editor_property("weighted_blendables", wb); old_pp.set_editor_property("settings", ps)
 print("HIAT_LIGHTPASS " + json.dumps(log))
+
+# Sun and moon cast shadow maps, not ray-traced shadows, so the haze shows light shafts (see hiat_p2_sunshafts.py).
+exec(open(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()) + "Python/hiat_p2_sunshafts.py").read())
