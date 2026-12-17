@@ -1,5 +1,7 @@
-# Hiat: noir four-poster bed (Gothic-revival posts + spindle gallery, Galle-style inlaid headboard,
-# black lace and tulle veils, oxblood satin, kneeler bench).
+# Hiat: noir four-poster bed v3, after Nikita's kneeler-bed reference (17 Dec): carved posts with capitals, deep cornice
+# with dentils and a spindle frieze, a full-height carved back panel (blind arcade, moonlit tree-and-crows arch, lancets,
+# roundel tracery), arched foot corner, a seat built into the frame on +x, curtains hung from the top and tied back to
+# every post (sheer tulle with lace edges), lace valance, oxblood satin.
 # Run: blender -b --factory-startup --python noir_bed.py -- <out_dir> [frames]
 # Units: metres. Bed head at y=0 (against the wall), foot toward +y, x = width, z up. Pivot = floor, head-centre.
 import bpy, bmesh, math, random, sys, os, time
@@ -144,19 +146,109 @@ def linspace(a, b, n):
 def ss(a, b, t):
     t = max(0.0, min(1.0, (t - a) / (b - a))); return t * t * (3 - 2 * t)
 
+# ---------------------------------------------------------------- v3 helpers
+def dedupe(pts, eps=1e-6):
+    out = []
+    for p in pts:
+        if not out or math.dist(p, out[-1]) > eps:
+            out.append(p)
+    if len(out) > 2 and math.dist(out[0], out[-1]) <= eps:
+        out.pop()
+    return out
+
+def outline_x(bm, pts, x0, x1, mi=0):
+    """Extrude a (y, z) polygon along x from x0 to x1 (panels standing in the side planes)."""
+    uvl = bm.loops.layers.uv.verify()
+    before = set(bm.faces)
+    pts = dedupe(pts)
+    a = [bm.verts.new((x0, y, z)) for y, z in pts]
+    b = [bm.verts.new((x1, y, z)) for y, z in pts]
+    caps = [bm.faces.new(a), bm.faces.new(list(reversed(b)))]
+    n = len(pts)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+    nf = new_faces(bm, before)
+    bmesh.ops.recalc_face_normals(bm, faces=nf)
+    bmesh.ops.triangulate(bm, faces=[f for f in caps if f.is_valid])
+    bm.normal_update()
+    for f in new_faces(bm, before):
+        f.material_index = mi
+        for lp in f.loops:
+            c = lp.vert.co
+            lp[uvl].uv = (c.y, c.z) if abs(f.normal.x) > 0.7 else (c.y + c.z, c.x)
+
+def flat(bm, pts, y0, y1, mi):
+    outline(bm, dedupe(pts), y0, y1, mi)
+
+STRANDS = {}
+def strand(key, pts3, radii, cyclic=False):
+    STRANDS.setdefault(key, []).append((pts3, radii, cyclic))
+def flush_tubes(name, key, mat, group, res=1):
+    cu = bpy.data.curves.new(name, 'CURVE')
+    cu.dimensions = '3D'; cu.bevel_depth = 1.0; cu.bevel_resolution = res; cu.use_fill_caps = True
+    for pts, radii, cyc in STRANDS.get(key, []):
+        if len(pts) < 2:
+            continue
+        sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+        for p, co, r in zip(sp.points, pts, radii):
+            p.co = (co[0], co[1], co[2], 1.0); p.radius = r
+        sp.use_cyclic_u = cyc
+    cu.materials.append(MAT[mat])
+    o = bpy.data.objects.new(name, cu); coll.objects.link(o)
+    GROUPS.setdefault(group, []).append(o)
+    return o
+def xz_tube(key, pts2, y, r, cyclic=False):
+    strand(key, [(x, y, z) for x, z in pts2], [r] * len(pts2), cyclic)
+def yz_tube(key, pts2, x, r, cyclic=False):
+    strand(key, [(x, y, z) for y, z in pts2], [r] * len(pts2), cyclic)
+
+def circle(cx, cz, R, n=40):
+    return [(cx + R * math.cos(2 * math.pi * k / n), cz + R * math.sin(2 * math.pi * k / n)) for k in range(n)]
+def quatrefoil(cx, cz, R, n=72):
+    pts = []
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        r = R * (0.60 + 0.40 * abs(math.cos(2 * t)) ** 0.6)
+        pts.append((cx + r * math.cos(t), cz + r * math.sin(t)))
+    return pts
+def pointed_arch(x0, x1, zs, h, n=24):
+    """Two-centred arch from (x0, zs) over the apex to (x1, zs); h = rise above the springing line."""
+    w = x1 - x0; xc = (x0 + x1) / 2
+    R = (w * w / 4 + h * h) / w
+    cl, cr = x0 + R, x1 - R
+    ta = math.acos(max(-1.0, min(1.0, (xc - cl) / R)))
+    tb = math.acos(max(-1.0, min(1.0, (xc - cr) / R)))
+    left = [(cl + R * math.cos(t), zs + R * math.sin(t)) for t in linspace(math.pi, ta, n)]
+    right = [(cr + R * math.cos(t), zs + R * math.sin(t)) for t in linspace(tb, 0.0, n)]
+    return left + right[1:]
+def arch_inside(x0, x1, zs, h, zb, m=0.0):
+    w = x1 - x0; R = (w * w / 4 + h * h) / w
+    cl, cr = x0 + R, x1 - R
+    def f(x, z):
+        if x < x0 + m or x > x1 - m or z < zb + m:
+            return False
+        if z <= zs:
+            return True
+        return math.hypot(x - cl, z - zs) <= R - m and math.hypot(x - cr, z - zs) <= R - m
+    return f
+
 # ---------------------------------------------------------------- dimensions
 PX, PY_HEAD, PY_FOOT = 1.10, 0.05, 2.42          # post centres
 Z_TEST = 3.30                                      # tester underside
+ZTIE = 1.10                                        # curtain tie-back height
+SX0, SX1, SY0, SY1, ZD = 1.055, 1.72, 0.38, 2.10, 0.40   # built-in seat on +x (south in L_Hiat)
 COL = []                                           # collision proxies
 
-# ---------------------------------------------------------------- frame (ebony + brass + inlay)
-E, B, I, V = 0, 1, 2, 3                            # material indices for the frame mesh
+# ---------------------------------------------------------------- frame (ebony + brass + inlay + velvet)
+E, B, I, V = 0, 1, 2, 3
 FRAME_MATS = ["Ebony", "Brass", "Inlay", "Velvet"]
 bm = bmesh.new()
 BUN = [(0.03, 0.0), (0.055, 0.012), (0.068, 0.04), (0.06, 0.085), (0.05, 0.10)]
 SHAFT = [(0.040, 0.60), (0.056, 0.62), (0.056, 0.66), (0.038, 0.70), (0.042, 0.95), (0.046, 1.30), (0.053, 1.36),
          (0.060, 1.40), (0.053, 1.44), (0.046, 1.50), (0.044, 2.10), (0.053, 2.16), (0.058, 2.20), (0.053, 2.24),
-         (0.043, 2.30), (0.040, 2.95), (0.038, 3.02), (0.056, 3.08), (0.056, 3.12)]
+         (0.043, 2.30), (0.040, 2.93), (0.050, 2.945), (0.050, 2.96), (0.041, 2.975), (0.044, 3.00), (0.054, 3.05),
+         (0.066, 3.09), (0.074, 3.11), (0.074, 3.12)]                       # turned shaft ending in a bell capital
 URN = [(0.02, 0.0), (0.05, 0.02), (0.034, 0.05), (0.058, 0.10), (0.064, 0.13), (0.04, 0.17), (0.014, 0.20),
        (0.026, 0.215), (0.012, 0.235), (0.003, 0.29)]
 for sx in (-1, 1):
@@ -165,23 +257,178 @@ for sx in (-1, 1):
         lathe(bm, BUN, x, py, 16, E)
         box(bm, x - .065, x + .065, py - .065, py + .065, 0.10, 0.60, E, 0.008)
         box(bm, x - .073, x + .073, py - .073, py + .073, 0.55, 0.60, E, 0.006)
-        lathe(bm, SHAFT, x, py, 16, E)
+        box(bm, x - .073, x + .073, py - .073, py + .073, 0.10, 0.14, E, 0.006)
+        # inlaid plaque with a brass stud on every face of the block
+        for fx, fy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if fx:
+                box(bm, x + fx * 0.065 - (0.004 if fx < 0 else 0), x + fx * 0.065 + (0.004 if fx > 0 else 0), py - .032, py + .032, 0.19, 0.50, I, 0.001)
+                sphere(bm, (x + fx * 0.072, py, 0.345), 0.013, B, 10, 8)
+            else:
+                box(bm, x - .032, x + .032, py + fy * 0.065 - (0.004 if fy < 0 else 0), py + fy * 0.065 + (0.004 if fy > 0 else 0), 0.19, 0.50, I, 0.001)
+                sphere(bm, (x, py + fy * 0.072, 0.345), 0.013, B, 10, 8)
+        lathe(bm, SHAFT, x, py, 18, E)
         box(bm, x - .065, x + .065, py - .065, py + .065, 3.12, Z_TEST, E, 0.008)
-        box(bm, x - .073, x + .073, py - .073, py + .073, 3.12, 3.15, E, 0.006)
-        lathe(bm, URN, x, py, 14, B, zo=3.72)
+        box(bm, x - .076, x + .076, py - .076, py + .076, 3.12, 3.15, E, 0.006)
+        lathe(bm, URN, x, py, 14, B, zo=3.80)
         COL.append(("post", (x - .07, x + .07, py - .07, py + .07, 0.0, Z_TEST)))
 
-# headboard: ogee crest, inlaid dusk panel
-def head_top(x):
-    t = min(abs(x) / 1.035, 1.0)
-    return 2.08 + 0.42 * (1 - ss(0.0, 0.82, t)) + 0.07 * math.exp(-((t - 0.93) / 0.05) ** 2)
-hb = [(-1.035, 0.28)] + [(x, head_top(x)) for x in linspace(-1.035, 1.035, 81)] + [(1.035, 0.28)]
-outline(bm, hb, 0.02, 0.09, E)
-inl = [(-0.92, 0.42)] + [(x, head_top(x * 1.035 / 0.92) - 0.14) for x in linspace(-0.92, 0.92, 71)] + [(0.92, 0.42)]
-outline(bm, inl, 0.09, 0.098, I)
-COL.append(("headboard", (-1.04, 1.04, 0.0, 0.10, 0.28, 2.52)))
+# ---------------------------------------------------------------- full-height back panel
+XB, YB0, YB1 = 1.035, 0.02, 0.09
+yf = YB1
+box(bm, -XB, XB, YB0, YB1, 0.28, Z_TEST, E, 0.004)
+COL.append(("backpanel", (-1.04, 1.04, 0.0, 0.13, 0.28, Z_TEST)))
+for sx in (-1, 1):                                  # stiles with twin inlay lines
+    for xo in (0.995, 1.015):
+        box(bm, sx * xo - 0.004, sx * xo + 0.004, yf, yf + 0.004, 0.80, 3.24, I, 0.0)
 
-# footboard: inlaid dawn panel, spindle gallery, capping rail
+# lower register: blind arcade of seven round arches on colonnettes, quatrefoil in every bay
+ZL0, ZCOL = 0.80, 0.30
+box(bm, -0.99, 0.99, yf, yf + 0.02, ZL0 - 0.04, ZL0, E, 0.005)
+COLN = [(0.016, 0.0), (0.016, 0.05), (0.011, 0.09), (0.009, 0.14), (0.009, 0.86), (0.011, 0.90), (0.017, 0.95), (0.017, 1.0)]
+xs = linspace(-0.96, 0.96, 8)
+for x in xs:
+    lathe(bm, COLN, x, yf + 0.010, 10, E, zs=ZCOL, zo=ZL0)
+zsl = ZL0 + ZCOL
+for k in range(7):
+    a, b = xs[k], xs[k + 1]; c = (a + b) / 2; hw = (b - a) / 2
+    arc = [(c - hw * math.cos(math.radians(t)), zsl + hw * math.sin(math.radians(t))) for t in linspace(0, 180, 20)]
+    xz_tube("ebony_roll", arc, yf + 0.014, 0.010)
+    field = [(a + 0.014, ZL0 + 0.01)] + [(c - (hw - 0.014) * math.cos(math.radians(t)), zsl + (hw - 0.014) * math.sin(math.radians(t))) for t in linspace(0, 180, 20)] + [(b - 0.014, ZL0 + 0.01)]
+    flat(bm, field, yf, yf + 0.005, I)
+    xz_tube("brass_fine", quatrefoil(c, ZL0 + 0.17, 0.070), yf + 0.009, 0.0045, cyclic=True)
+    sphere(bm, (c, yf + 0.010, ZL0 + 0.17), 0.011, B, 10, 8)
+box(bm, -0.99, 0.99, yf, yf + 0.025, 1.24, 1.30, E, 0.006)
+# bead-and-reel rail
+box(bm, -1.0, 1.0, yf, yf + 0.034, 1.30, 1.40, E, 0.01)
+for x in linspace(-0.97, 0.97, 61):
+    sphere(bm, (x, yf + 0.036, 1.35), 0.0075, B, 8, 6)
+
+# main register: pointed arch with a brass moonlit tree, black crows, crescent moon and stars
+ZM0 = 1.42
+AX0, AX1, AZS, AH = -0.62, 0.62, 2.12, 0.70
+box(bm, AX0 - 0.03, AX1 + 0.03, yf, yf + 0.03, ZM0 - 0.03, ZM0 + 0.004, E, 0.006)
+xz_tube("ebony_roll", [(AX0, ZM0)] + pointed_arch(AX0, AX1, AZS, AH, 40) + [(AX1, ZM0)], yf + 0.020, 0.018)
+xz_tube("brass_bead", [(AX0 - 0.036, ZM0)] + pointed_arch(AX0 - 0.036, AX1 + 0.036, AZS, AH + 0.036, 40) + [(AX1 + 0.036, ZM0)], yf + 0.012, 0.0065)
+fld = [(AX0 + 0.02, ZM0 + 0.004)] + pointed_arch(AX0 + 0.02, AX1 - 0.02, AZS, AH - 0.02, 40) + [(AX1 - 0.02, ZM0 + 0.004)]
+flat(bm, fld, yf, yf + 0.006, I)
+YT = yf + 0.006                                    # relief ground (front of the inlay field)
+MOON = (0.30, 2.50)
+ins = arch_inside(AX0 + 0.02, AX1 - 0.02, AZS, AH - 0.02, ZM0, m=0.045)
+def tree_ok(x, z):
+    return ins(x, z) and math.hypot(x - MOON[0], z - MOON[1]) > 0.17
+rnd = random.Random(2412)
+branches, perches = [], []
+def grow(x, z, ang, length, r, d, curl):
+    """Gnarled branch: 5 jittered, curling segments that steer back inside the arch, then 2-3 children and a side shoot."""
+    pts, rr = [(x, z)], [r]
+    a = ang
+    for k in range(5):
+        a += curl + rnd.uniform(-0.30, 0.30)
+        step = length / 5
+        ok = False
+        for steer in ((0.0, 0.35, -0.35, 0.7, -0.7) if d >= 4 else (0.0,)):
+            nx, nz = x + step * math.cos(a + steer), z + step * math.sin(a + steer)
+            if tree_ok(nx, nz):
+                a += steer; ok = True
+                break
+        if not ok:
+            break
+        x, z = nx, nz
+        pts.append((x, z)); rr.append(max(r * (1 - 0.22 * (k + 1) / 5), 0.0025))
+    if len(pts) < 2:
+        return
+    branches.append((pts, rr))
+    if 0.006 < rr[-1] < 0.022 and abs(math.sin(a)) < 0.5:
+        perches.append((pts[len(pts) // 2], rr[len(rr) // 2], a))
+    if d > 0 and len(branches) < 900:
+        nb = 3 if d >= 7 else (2 if rnd.random() < 0.55 else 3)
+        for bi in range(nb):
+            na = a + (bi - (nb - 1) / 2) * rnd.uniform(0.45, 0.95) + rnd.uniform(-0.15, 0.15)
+            if d >= 5:
+                na = min(max(na, math.radians(12)), math.radians(168))
+            grow(x, z, na, length * rnd.uniform(0.70, 0.86), rr[-1] * 0.72, d - 1, rnd.uniform(-0.09, 0.09))
+        if 2 <= d <= 6 and len(pts) >= 4 and rnd.random() < 0.6:
+            m_ = len(pts) // 2
+            grow(pts[m_][0], pts[m_][1], a + rnd.choice((-1, 1)) * rnd.uniform(0.7, 1.2), length * 0.55, rr[m_] * 0.6, d - 2, rnd.uniform(-0.1, 0.1))
+grow(-0.03, ZM0 + 0.07, math.radians(92), 0.40, 0.048, 8, 0.0)
+for ang, L in ((196, 0.16), (212, 0.10), (-16, 0.17), (-32, 0.09)):      # root flare into the hill
+    grow(-0.03, ZM0 + 0.075, math.radians(ang), L, 0.018, 0, 0.0)
+for pts, rr in branches:
+    strand("brass_tree", [(x, YT + r * 0.55, z) for (x, z), r in zip(pts, rr)], rr)
+hill = [(x, ZM0 + 0.055 + 0.022 * math.sin(3.1 * x + 0.4) + 0.012 * math.sin(7.3 * x)) for x in linspace(AX0 + 0.03, AX1 - 0.03, 40)]
+xz_tube("brass_tree", hill, YT + 0.004, 0.006)
+# gilt fillet just inside the arch, around the picture
+xz_tube("brass_fine", [(AX0 + 0.034, ZM0 + 0.03)] + pointed_arch(AX0 + 0.034, AX1 - 0.034, AZS, AH - 0.034, 40) + [(AX1 - 0.034, ZM0 + 0.03)], YT + 0.002, 0.0032, cyclic=True)
+# crescent moon
+cx, cz = MOON
+moon = [(cx + 0.105 * math.cos(math.radians(t)), cz + 0.105 * math.sin(math.radians(t))) for t in linspace(62, 298, 30)]
+tx, tz = moon[-1][0], moon[-1][1]
+d0 = 0.05; ri = math.hypot(tx - (cx + d0), tz - cz)
+moon += [(cx + d0 + ri * math.cos(math.radians(t)), cz + ri * math.sin(math.radians(t))) for t in linspace(math.degrees(math.atan2(tz - cz, tx - cx - d0)) % 360, math.degrees(math.atan2(moon[0][1] - cz, moon[0][0] - cx - d0)), 24)]
+flat(bm, moon, YT, YT + 0.006, B)
+# stars: four-pointed brass stars and a few studs, kept clear of the branches
+pts_all = [p for pts, rr in branches for p in pts]
+def clear(x, z, dmin):
+    return min(math.hypot(x - px, z - pz) for px, pz in pts_all) > dmin
+nstar = ndot = 0
+for _ in range(600):
+    if nstar >= 9 and ndot >= 10: break
+    x, z = rnd.uniform(AX0 + 0.06, AX1 - 0.06), rnd.uniform(2.10, 2.74)
+    if not ins(x, z) or math.hypot(x - cx, z - cz) < 0.17: continue
+    if nstar < 9 and clear(x, z, 0.06):
+        R = rnd.uniform(0.013, 0.022)
+        star = [(x + (R if k % 2 == 0 else R * 0.32) * math.cos(math.pi * k / 4 + math.pi / 2), z + (R if k % 2 == 0 else R * 0.32) * math.sin(math.pi * k / 4 + math.pi / 2)) for k in range(8)]
+        flat(bm, star, YT, YT + 0.004, B); nstar += 1
+    elif ndot < 10 and clear(x, z, 0.035):
+        sphere(bm, (x, YT + 0.003, z), rnd.uniform(0.004, 0.007), B, 8, 6); ndot += 1
+# crows perched on the limbs (black lacquer silhouettes)
+CROW = [(1.00, 0.40), (0.87, 0.45), (0.80, 0.52), (0.70, 0.55), (0.62, 0.51), (0.45, 0.47), (0.28, 0.42), (0.10, 0.34),
+        (-0.10, 0.25), (-0.16, 0.20), (0.02, 0.21), (0.20, 0.21), (0.33, 0.18), (0.39, 0.09), (0.40, 0.0), (0.45, 0.0),
+        (0.46, 0.10), (0.52, 0.18), (0.64, 0.23), (0.75, 0.30), (0.85, 0.36), (0.90, 0.385)]
+rnd.shuffle(perches)
+perches.sort(key=lambda p: -p[1])
+crows = []
+for (px, pz), pr, pa in perches:
+    if len(crows) >= 4: break
+    s = rnd.uniform(0.17, 0.21); facing = rnd.choice((-1, 1))
+    body = [(px + facing * (u - 0.43) * s, pz + pr * 0.8 + v * s) for u, v in CROW]
+    if all(math.hypot(px - qx, pz - qz) > 0.26 for qx, qz in crows) and all(ins(bx, bz) for bx, bz in body) \
+            and math.hypot(px - cx, pz - cz) > 0.25 and pz > ZM0 + 0.35:
+        flat(bm, body, YT, YT + 0.014, E)
+        sphere(bm, (px + facing * (0.80 - 0.43) * s, YT + 0.015, pz + pr * 0.8 + 0.47 * s), 0.0045, B, 8, 6)   # brass eye
+        crows.append((px, pz))
+log("tree branches", len(branches), "crows", len(crows), "stars", nstar, "studs", ndot)
+# spandrel rosettes
+for sx in (-1, 1):
+    sphere(bm, (sx * 0.58, yf + 0.012, 2.72), 0.016, B, 10, 8)
+    xz_tube("brass_fine", quatrefoil(sx * 0.58, 2.72, 0.045), yf + 0.008, 0.0040, cyclic=True)
+# engaged half-columns between the arch and the lancets
+for sx in (-1, 1):
+    lathe(bm, COLN, sx * 0.685, yf + 0.012, 12, E, zs=1.44, zo=ZM0)
+# flanking lancets: two stacked pointed panels on each side, quatrefoil and stud in each
+for sx in (-1, 1):
+    x0, x1 = (0.725, 0.965) if sx > 0 else (-0.965, -0.725)
+    for zb, zs_, h in ((1.46, 1.86, 0.20), (2.10, 2.52, 0.24)):
+        box(bm, x0 - 0.012, x1 + 0.012, yf, yf + 0.02, zb - 0.025, zb, E, 0.004)
+        xz_tube("ebony_roll", [(x0, zb)] + pointed_arch(x0, x1, zs_, h, 18) + [(x1, zb)], yf + 0.012, 0.011)
+        flat(bm, [(x0 + 0.014, zb + 0.004)] + pointed_arch(x0 + 0.014, x1 - 0.014, zs_, h - 0.012, 18) + [(x1 - 0.014, zb + 0.004)], yf, yf + 0.005, I)
+        c = ((x0 + x1) / 2, (zb + zs_) / 2 + 0.04)
+        xz_tube("brass_fine", quatrefoil(c[0], c[1], 0.062), yf + 0.009, 0.0042, cyclic=True)
+        sphere(bm, (c[0], yf + 0.010, c[1]), 0.012, B, 10, 8)
+        xz_tube("brass_fine", circle(c[0], zs_ + h * 0.45, 0.026, 24), yf + 0.009, 0.0035, cyclic=True)
+        xz_tube("brass_fine", [(x0 + 0.03, zb + 0.03)] + pointed_arch(x0 + 0.03, x1 - 0.03, zs_, h - 0.026, 18) + [(x1 - 0.03, zb + 0.03)], yf + 0.007, 0.0028, cyclic=True)
+# crest frieze: nine pierced roundels with quatrefoils, studs between, crowned by a moulding under the tester
+box(bm, -0.99, 0.99, yf, yf + 0.03, 2.86, 2.92, E, 0.008)
+for k, x in enumerate(linspace(-0.88, 0.88, 9)):
+    flat(bm, circle(x, 3.07, 0.074, 32), yf, yf + 0.005, I)
+    xz_tube("ebony_roll", circle(x, 3.07, 0.080, 32), yf + 0.012, 0.012, cyclic=True)
+    xz_tube("brass_fine", quatrefoil(x, 3.07, 0.055), yf + 0.008, 0.0042, cyclic=True)
+    sphere(bm, (x, yf + 0.010, 3.07), 0.010, B, 8, 6)
+    if k < 8:
+        sphere(bm, (x + 0.11, yf + 0.008, 3.07), 0.012, B, 10, 8)
+box(bm, -1.0, 1.0, yf, yf + 0.045, 3.22, Z_TEST, E, 0.01)
+
+# ---------------------------------------------------------------- footboard, rails, arched foot corner
 box(bm, -1.035, 1.035, 2.385, 2.455, 0.28, 0.80, E, 0.006)
 box(bm, -0.92, 0.92, 2.455, 2.463, 0.36, 0.72, I, 0.002)
 box(bm, -1.035, 1.035, 2.375, 2.465, 0.80, 0.85, E, 0.008)
@@ -195,9 +442,12 @@ def balusters(p0, p1, z0, h, spacing, rmax, seg=10):
         lathe(bm, [(r * rmax, z) for r, z in BAL], p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, seg, E, zs=h, zo=z0)
 balusters((-1.0, 2.42), (1.0, 2.42), 0.85, 0.19, 0.07, 0.017)
 box(bm, -1.05, 1.05, 2.365, 2.475, 1.04, 1.09, E, 0.012)
+for x in linspace(-0.9, 0.9, 7):                   # studs on the capping rail
+    sphere(bm, (x, 2.478, 1.065), 0.010, B, 8, 6)
 COL.append(("footboard", (-1.05, 1.05, 2.365, 2.475, 0.28, 1.09)))
-
-# side rails with inlay strips, base under the mattress
+for sx in (-1, 1):
+    fly = [(sx * 0.80, 2.466, 0.42), (sx * 0.62, 2.466, 0.62), (sx * 0.40, 2.466, 0.50), (sx * 0.22, 2.466, 0.64), (sx * 0.12, 2.466, 0.58)]
+    strand("brass_fine", fly, [0.008, 0.007, 0.0055, 0.004, 0.0025])
 for sx in (-1, 1):
     x0, x1 = (0.995, 1.055) if sx > 0 else (-1.055, -0.995)
     box(bm, x0, x1, 0.115, 2.355, 0.30, 0.50, E, 0.008)
@@ -205,48 +455,83 @@ for sx in (-1, 1):
     box(bm, xo, xo + 0.006, 0.25, 2.22, 0.34, 0.46, I, 0.0015)
     COL.append(("rail", (min(x0, x1) - .005, max(x0, x1) + .005, 0.11, 2.36, 0.30, 0.50)))
 box(bm, -0.995, 0.995, 0.10, 2.38, 0.42, 0.46, E)
+# -x: arched panel at the foot corner, in the side plane, with an inlaid medallion
+arm = [(1.96, 0.50)] + [(1.96 + 0.395 * t, 0.62 + 0.40 * math.sin(t * math.pi / 2)) for t in linspace(0, 1, 24)] + [(2.355, 0.50)]
+outline_x(bm, arm, -1.06, -1.0, E)
+outline_x(bm, circle(2.18, 0.72, 0.075, 32), -1.064, -1.06, I)
+yz_tube("brass_fine", circle(2.18, 0.72, 0.080, 32), -1.066, 0.005, cyclic=True)
+sphere(bm, (-1.068, 2.18, 0.72), 0.014, B, 10, 8)
+COL.append(("footarm", (-1.07, -0.99, 1.95, 2.36, 0.5, 1.03)))
 
-# tester: frieze with inlay band, spindle gallery, stepped crown, velvet ceiling
+# ---------------------------------------------------------------- seat built into the frame on +x
+box(bm, SX0, SX1 - 0.045, SY0, SY1, ZD - 0.05, ZD, E, 0.005)                      # deck
+box(bm, SX1 - 0.05, SX1, SY0 - 0.05, SY1 + 0.05, 0.14, ZD + 0.03, E, 0.012)       # outer apron
+box(bm, SX1, SX1 + 0.005, SY0 + 0.05, SY1 - 0.05, 0.20, 0.36, I, 0.0015)
+for y in linspace(SY0 + 0.12, SY1 - 0.12, 9):
+    sphere(bm, (SX1 + 0.008, y, 0.28), 0.011, B, 8, 6)
+box(bm, SX0 + 0.02, SX1 - 0.05, SY0 - 0.05, SY1 + 0.05, 0.14, 0.18, E, 0.006)     # lower stretcher
+LEG_S = [(0.03, 0.0), (0.044, 0.015), (0.038, 0.05), (0.029, 0.08), (0.035, 0.11), (0.042, 0.13), (0.042, 0.14)]
+for y in linspace(SY0 - 0.02, SY1 + 0.02, 4):
+    lathe(bm, LEG_S, SX1 - 0.03, y, 14, E)
+sarm = [(SX0, 0.14)] + [(SX0 + (SX1 - SX0) * t, 0.48 + 0.32 * math.cos(t * math.pi / 2)) for t in linspace(0, 1, 28)] + [(SX1, 0.14)]
+for yy0, yy1, face, ym in ((SY0 - 0.05, SY0, SY0 - 0.05, -1), (SY1, SY1 + 0.05, SY1 + 0.05, 1)):
+    outline(bm, sarm, yy0, yy1, E)
+    yo = face + ym * 0.004
+    outline(bm, circle(SX0 + 0.30, 0.44, 0.075, 32), min(face, yo), max(face, yo), I)
+    xz_tube("brass_fine", circle(SX0 + 0.30, 0.44, 0.080, 32), face + ym * 0.006, 0.005, cyclic=True)
+    sphere(bm, (SX0 + 0.30, face + ym * 0.008, 0.44), 0.014, B, 10, 8)
+    lathe(bm, URN, SX1 - 0.025, (yy0 + yy1) / 2, 12, B, zs=0.35, rs=0.6, zo=0.475)        # brass knob on the scroll end
+CW_, CD_, CH_ = SX1 - SX0 - 0.10, SY1 - SY0 - 0.04, 0.13
+CC = ((SX0 + SX1 - 0.05) / 2, (SY0 + SY1) / 2, ZD + CH_ / 2)
+COL.append(("seat", (SX0, SX1 + 0.01, SY0 - 0.06, SY1 + 0.06, 0.0, ZD + CH_)))
+COL.append(("seatarm", (SX0, SX1, SY0 - 0.06, SY0, 0.14, 0.80)))
+COL.append(("seatarm", (SX0, SX1, SY1, SY1 + 0.06, 0.14, 0.80)))
+
+# ---------------------------------------------------------------- tester: architrave, spindle frieze in oxblood bays, dentils, crown
 X0, X1, Y0, Y1 = -1.18, 1.18, -0.03, 2.50
 frame4(bm, X0, X1, Y0, Y1, Z_TEST, 3.44, 0.10, E, 0.006)
-box(bm, -1.07, 1.07, Y1, Y1 + 0.006, 3.33, 3.41, I, 0.002)
+frame4(bm, X0 - 0.02, X1 + 0.02, Y0 - 0.02, Y1 + 0.02, 3.40, 3.44, 0.12, E, 0.006)      # architrave lip
+box(bm, -1.07, 1.07, Y1, Y1 + 0.006, 3.33, 3.39, I, 0.002)
 for sx in (-1, 1):
     xo = X1 if sx > 0 else X0 - 0.006
-    box(bm, xo, xo + 0.006, 0.08, 2.39, 3.33, 3.41, I, 0.002)
+    box(bm, xo, xo + 0.006, 0.08, 2.39, 3.33, 3.39, I, 0.002)
+# oxblood back boards behind the spindles, dies splitting the runs into bays
+box(bm, -1.07, 1.07, 2.395, 2.405, 3.44, 3.62, I)
+box(bm, -1.07, 1.07, 0.065, 0.075, 3.44, 3.62, I)
+for sx in (-1, 1):
+    box(bm, sx * 1.08 - 0.005, sx * 1.08 + 0.005, 0.08, 2.39, 3.44, 3.62, I)
 for p0, p1 in (((-1.07, 2.45), (1.07, 2.45)), ((-1.07, 0.02), (1.07, 0.02)), ((-1.13, 0.10), (-1.13, 2.37)), ((1.13, 0.10), (1.13, 2.37))):
     balusters(p0, p1, 3.44, 0.18, 0.075, 0.016, seg=8)
+for x in (-0.54, 0.0, 0.54):
+    box(bm, x - 0.035, x + 0.035, 2.40, 2.50, 3.44, 3.62, E, 0.004)
+    box(bm, x - 0.035, x + 0.035, -0.03, 0.075, 3.44, 3.62, E, 0.004)
+    sphere(bm, (x, 2.505, 3.53), 0.013, B, 10, 8)
+for y in (0.66, 1.235, 1.81):
+    for sx in (-1, 1):
+        box(bm, sx * 1.13 - 0.05, sx * 1.13 + 0.05, y - 0.035, y + 0.035, 3.44, 3.62, E, 0.004)
+        sphere(bm, (sx * 1.185, y, 3.53), 0.013, B, 10, 8)
 frame4(bm, -1.17, 1.17, -0.02, 2.49, 3.62, 3.66, 0.08, E, 0.006)
 for sx in (-1, 1):
     for py in (0.035, 2.435):
         box(bm, sx * 1.12 - 0.065, sx * 1.12 + 0.065, py - 0.065, py + 0.065, 3.44, 3.66, E, 0.006)
+        sphere(bm, (sx * 1.188, py, 3.53), 0.016, B, 10, 8)
+# dentil course under the crown on the three visible sides
+for x in linspace(-1.16, 1.16, 47):
+    box(bm, x - 0.011, x + 0.011, 2.49, 2.515, 3.635, 3.66, E, 0.002)
+for y in linspace(0.0, 2.47, 50):
+    for sx in (-1, 1):
+        box(bm, sx * 1.17 - 0.0125 + sx * 0.0125, sx * 1.17 + 0.0125 + sx * 0.0125, y - 0.011, y + 0.011, 3.635, 3.66, E, 0.002)
 frame4(bm, -1.19, 1.19, -0.04, 2.51, 3.66, 3.69, 0.12, E, 0.008)
 frame4(bm, -1.21, 1.21, -0.06, 2.53, 3.69, 3.72, 0.14, E, 0.01)
+frame4(bm, -1.235, 1.235, -0.085, 2.555, 3.72, 3.765, 0.17, E, 0.012)
+frame4(bm, -1.215, 1.215, -0.065, 2.535, 3.765, 3.80, 0.15, E, 0.01)
 box(bm, -1.08, 1.08, 0.07, 2.40, 3.31, 3.33, V)
 frame_obj = finish("NB_Frame", bm, FRAME_MATS, "Frame")
 frame_obj.data.set_sharp_from_angle(angle=math.radians(40))
-
-# brass: gilt bead border around the head inlay, whiplash tendrils (dusk), crescent moon, stars; footboard mayflies
-yb = 0.101
-border = [(x, yb, z) for x, z in inl[1:-1]] + [(0.92, yb, 0.42), (-0.92, yb, 0.42)]
-curve_obj("NB_HeadBorder", border, 0.006, "Brass", "Frame", cyclic=True, poly=True)
-left = [(-0.78, 0.50), (-0.52, 0.78), (-0.70, 1.12), (-0.42, 1.42), (-0.16, 1.62), (-0.05, 1.98), (-0.18, 2.12), (-0.26, 2.02), (-0.19, 1.96)]
-rad = linspace(1.0, 0.35, len(left))
-for sx in (-1, 1):
-    curve_obj("NB_Whiplash%+d" % sx, [((x if sx < 0 else -x), yb + 0.004, z) for x, z in left], 0.010, "Brass", "Frame", radii=rad)
-moon = [(0.17 * math.cos(math.radians(a)), yb + 0.004, 1.30 + 0.17 * math.sin(math.radians(a))) for a in linspace(50, 310, 9)]
-curve_obj("NB_Moon", moon, 0.016, "Brass", "Frame", radii=[0.25, 0.6, 0.9, 1.0, 1.0, 1.0, 0.9, 0.6, 0.25])
-bm = bmesh.new()
-for i in range(16):
-    for _ in range(40):
-        x, z = random.uniform(-0.78, 0.78), random.uniform(0.60, 1.95)
-        if abs(x) > 0.35 or z < 0.95 or z > 1.70:
-            break
-    sphere(bm, (x, yb + 0.004, z), random.uniform(0.006, 0.012), 0, 8, 6)
-finish("NB_Stars", bm, ["Brass"], "Frame")
-yf = 2.466
-for sx in (-1, 1):
-    fly = [(sx * 0.80, yf, 0.42), (sx * 0.62, yf, 0.62), (sx * 0.40, yf, 0.50), (sx * 0.22, yf, 0.64), (sx * 0.12, yf, 0.58)]
-    curve_obj("NB_Mayfly%+d" % sx, fly, 0.008, "Brass", "Frame", radii=[1.0, 0.9, 0.7, 0.5, 0.3])
+flush_tubes("NB_EbonyRoll", "ebony_roll", "Ebony", "Frame", res=2)
+flush_tubes("NB_BrassFine", "brass_fine", "Brass", "Frame", res=1)
+flush_tubes("NB_BrassBead", "brass_bead", "Brass", "Frame", res=2)
+flush_tubes("NB_BrassTree", "brass_tree", "Brass", "Frame", res=1)
 
 # ---------------------------------------------------------------- bedding
 bm = bmesh.new()
@@ -265,12 +550,11 @@ def make_collider(o, friction=15.0, thick=0.004):
     return o
 
 floor = proxy("floor", (-8, 8, -8, 8, -0.2, 0.0)); make_collider(floor, 60.0, 0.003)
-proxies = [floor]
 for k, b in COL:
-    proxies.append(make_collider(proxy(k, b)))
+    make_collider(proxy(k, b))
 make_collider(mattress, 20.0)
 
-def grid(name, rows, cols, pos_fn, uv_fn, mat, group, pins=None):
+def grid(name, rows, cols, pos_fn, uv_fn, mats, group, pins=None, mat_fn=None):
     bmg = bmesh.new()
     uvl = bmg.loops.layers.uv.verify()
     vs = [[bmg.verts.new(pos_fn(i, j)) for j in range(cols)] for i in range(rows)]
@@ -279,8 +563,9 @@ def grid(name, rows, cols, pos_fn, uv_fn, mat, group, pins=None):
             f = bmg.faces.new((vs[i][j], vs[i][j + 1], vs[i + 1][j + 1], vs[i + 1][j]))
             for lp, (ii, jj) in zip(f.loops, ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))):
                 lp[uvl].uv = uv_fn(ii, jj)
+            if mat_fn: f.material_index = mat_fn(i, j)
     bmesh.ops.recalc_face_normals(bmg, faces=bmg.faces[:])
-    o = finish(name, bmg, [mat], group)
+    o = finish(name, bmg, mats if isinstance(mats, list) else [mats], group)
     if pins:
         vg = o.vertex_groups.new(name="pin")
         idx = [i * cols + j for i in range(rows) for j in range(cols) if pins(i, j)]
@@ -348,39 +633,34 @@ lathe(bmp, BOL, seg=20, mi=1, matrix=Matrix.Translation((-0.725, 0.84, 0.86)) @ 
 pillows = finish("NB_Pillows", bmp, ["SilkBlack", "SatinOxblood"], "Bedding")
 make_collider(pillows, 20.0)
 
-# kneeler bench at the foot: turned legs, apron, black velvet cushion
-bmk = bmesh.new()
-LEG = [(0.025, 0.0), (0.035, 0.02), (0.03, 0.06), (0.022, 0.12), (0.03, 0.20), (0.034, 0.26), (0.028, 0.30), (0.035, 0.34)]
-for sx in (-1, 1):
-    for py in (2.82, 3.10):
-        lathe(bmk, LEG, sx * 0.62, py, 12, 0)
-box(bmk, -0.68, 0.68, 2.77, 3.15, 0.30, 0.38, 0, 0.01)
-pillow(bmk, 1.36, 0.38, 0.13, Matrix.Translation((0.0, 2.96, 0.44)), 1, cuts=10, puffpow=4.0)
-bench = finish("NB_Bench", bmk, ["Ebony", "Velvet"], "Bench")
-bench.data.set_sharp_from_angle(angle=math.radians(40))
-make_collider(bench, 25.0)
+# the seat cushion belongs to the frame mesh: black velvet, buttoned with brass
+bms = bmesh.new()
+pillow(bms, CW_, CD_, CH_, Matrix.Translation(CC), 0, cuts=12, puffpow=4.0)
+for gx in (-0.12, 0.12):
+    for gy in linspace(-CD_ / 2 + 0.16, CD_ / 2 - 0.16, 6):
+        m_ = max(abs(gx) / (CW_ / 2), abs(gy) / (CD_ / 2))
+        ztop = CC[2] + CH_ / 2 * max(1.0 - 0.88 * m_ ** 4.0, 0.10)
+        sphere(bms, (CC[0] + gx, CC[1] + gy, ztop - 0.006), 0.010, 1, 8, 6)
+cush = finish("NB_SeatCushion", bms, ["Velvet", "Brass"], "Frame")
 
-# ---------------------------------------------------------------- hangings
+# ---------------------------------------------------------------- curtains hung from the top, tied back to every post
 def lerp2(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-def panel(name, top, ztop, tie, ztie, flo, pool_dir, pool_len, fabric_w, npl, mat, cols,
-          row=0.04, cap_top=0.03, cap=0.08, slack=1.05, seed=0):
-    rnd = random.Random(seed)
-    L1 = (ztop - (ztie if tie else 0.0)) * slack
-    L2 = (ztie * slack) if tie else 0.0
+def panel(name, top, ztop, tie, ztie, flo, pool_dir, pool_len, fabric_w, npl, cols,
+          row=0.04, cap_top=0.03, cap=0.08, slack=1.05, seed=0, border=5):
+    rnd_ = random.Random(seed)
+    L1 = (ztop - ztie) * slack
+    L2 = ztie * slack
     S = L1 + L2 + pool_len
     rows = int(S / row) + 1
     pd = Vector((pool_dir[0], pool_dir[1], 0)).normalized()
-    amps = [0.7 + 0.3 * rnd.random() for _ in range(npl + 2)]
+    amps = [0.7 + 0.3 * rnd_.random() for _ in range(npl + 2)]
     def line(s):
-        if tie and s <= L1:
+        if s <= L1:
             t = s / L1; e = t ** 1.5
             return lerp2(top[0], tie[0], e), lerp2(top[1], tie[1], e), ztop + (ztie - ztop) * t
-        if tie and s <= L1 + L2:
+        if s <= L1 + L2:
             t = (s - L1) / L2; e = t ** 0.8
             return lerp2(tie[0], flo[0], e), lerp2(tie[1], flo[1], e), ztie * (1 - t)
-        if not tie and s <= L1:
-            t = s / L1; e = t ** 1.2
-            return lerp2(top[0], flo[0], e), lerp2(top[1], flo[1], e), ztop * (1 - t)
         d = s - L1 - L2
         return (flo[0][0] + pd.x * d, flo[0][1] + pd.y * d), (flo[1][0] + pd.x * d, flo[1][1] + pd.y * d), 0.006
     def pos(i, j):
@@ -392,53 +672,53 @@ def panel(name, top, ztop, tie, ztie, flo, pool_dir, pool_len, fabric_w, npl, ma
         nx, ny = -ty, tx
         d = math.sqrt(max((fabric_w / (2 * npl)) ** 2 - (Lg / (2 * npl)) ** 2, 0.0))
         d = min(d, cap_top + (cap - cap_top) * min(s / 0.35, 1.0))
-        # uneven pleat spacing so the folds don't read as a pleated skirt
         uw = u + 0.03 * math.sin(2 * math.pi * 2.3 * u + seed) + 0.015 * math.sin(2 * math.pi * 5.1 * u + 2.0 * seed)
         k = min(max(uw * npl, 0.0), npl)
         a = amps[int(k)] * (1 - (k % 1)) + amps[min(int(k) + 1, npl + 1)] * (k % 1)
         off = d * a * math.sin(2 * math.pi * k + 0.45 * math.sin(s * 1.7 + seed))
-        dp = max(0.0, s - L1 - L2)                 # distance into the floor pool
-        fade = math.exp(-dp / 0.05)                # pleats lie down into ridges on the floor
-        spread = 0.6 * dp * (2 * u - 1)            # the pool fans out
+        dp = max(0.0, s - L1 - L2)
+        fade = math.exp(-dp / 0.05)
+        spread = 0.6 * dp * (2 * u - 1)
         zz = z + (abs(off) * 0.6 * (1 - fade) if dp > 0 else 0.0)
         return (p0[0] + dx * u + tx * spread + nx * off * fade, p0[1] + dy * u + ty * spread + ny * off * fade, zz)
-    tie_rows = set()
-    if tie:
-        tr = L1 / row
-        tie_rows = {int(round(tr)) - 1, int(round(tr)), int(round(tr)) + 1}
-    return grid(name, rows, cols, pos, lambda i, j: (fabric_w * j / (cols - 1), min(i * row, S)), mat, "Drapes",
-                pins=lambda i, j: i == 0 or i in tie_rows)
+    tr = L1 / row
+    tie_rows = {int(round(tr)) - 1, int(round(tr)), int(round(tr)) + 1}
+    hem = int((L1 + L2) / row) - 2
+    return grid(name, rows, cols, pos, lambda i, j: (fabric_w * j / (cols - 1), min(i * row, S)), ["Tulle", "Lace"], "Drapes",
+                pins=lambda i, j: i == 0 or i in tie_rows,
+                mat_fn=lambda i, j: 1 if (j >= cols - 1 - border or i >= hem) else 0)
 
-hang = []
+hang, ties = [], []
+ZTOP = 3.28
 for sx in (-1, 1):
-    # head corners: lace, tied back to the head posts
-    hang.append(panel("NB_LaceHead%+d" % sx, ((sx * 1.13, 0.14), (sx * 1.13, 0.86)), 3.29,
-                      ((sx * 1.19, 0.14), (sx * 1.19, 0.26)), 1.12, ((sx * 1.26, 0.10), (sx * 1.30, 0.62)),
-                      (sx * 1.0, 0.15), 0.22, 1.7, 8, "Lace", 50, seed=1 + sx))
-    # foot corners: lace across the foot, tied to the foot posts, pooling toward the bench
-    hang.append(panel("NB_LaceFoot%+d" % sx, ((sx * 1.01, 2.455), (sx * 0.31, 2.455)), 3.29,
-                      ((sx * 1.06, 2.59), (sx * 0.94, 2.61)), 1.16, ((sx * 1.30, 2.66), (sx * 0.78, 2.70)),
-                      (sx * 0.2, 1.0), 0.25, 1.7, 8, "Lace", 50, seed=3 + sx))
-    # loose black tulle along the long sides, untied, pooling outward
-    hang.append(panel("NB_Tulle%+d" % sx, ((sx * 1.12, 0.98), (sx * 1.12, 1.78)), 3.29, None, 0.0,
-                      ((sx * 1.17, 0.94), (sx * 1.19, 1.84)), (sx * 1.0, 0.1), 0.30, 1.9, 10, "Tulle", 56,
-                      cap=0.07, seed=5 + sx))
+    hang.append(panel("NB_CurtSideHead%+d" % sx, ((sx * 1.15, 0.14), (sx * 1.15, 1.235)), ZTOP,
+                      ((sx * 1.205, 0.13), (sx * 1.225, 0.27)), ZTIE, ((sx * 1.20, 0.06), (sx * 1.36, 0.28)),
+                      (sx * 1.0, -0.25), 0.22, 1.9, 8, 52, seed=11 + sx))
+    ties.append((sx * 1.215, 0.20))
+    hang.append(panel("NB_CurtSideFoot%+d" % sx, ((sx * 1.15, 2.33), (sx * 1.15, 1.235)), ZTOP,
+                      ((sx * 1.205, 2.34), (sx * 1.225, 2.20)), ZTIE, ((sx * 1.20, 2.42), (sx * 1.36, 2.20)),
+                      (sx * 1.0, 0.25), 0.22, 1.9, 8, 52, seed=21 + sx))
+    ties.append((sx * 1.215, 2.27))
+    hang.append(panel("NB_CurtFoot%+d" % sx, ((sx * 1.02, 2.46), (sx * 0.01, 2.46)), ZTOP,
+                      ((sx * 1.17, 2.53), (sx * 1.04, 2.57)), ZTIE, ((sx * 1.24, 2.58), (sx * 0.92, 2.70)),
+                      (sx * 0.2, 1.0), 0.25, 1.7, 8, 50, seed=31 + sx))
+    ties.append((sx * 1.105, 2.55))
 for o in hang:
-    cloth(o, 0.10 if "Lace" in o.name else 0.06, 8 if "Lace" in o.name else 5, 0.15 if "Lace" in o.name else 0.03,
-          1.5 if "Lace" in o.name else 2.5, 6, pinned=True)
+    cloth(o, 0.07, 6, 0.06, 2.0, 6, pinned=True)
 
-# tulle throw: dropped over the footboard gallery, spilling onto the bench and the floor
+# tulle throw: dropped over the footboard gallery, spilling to the floor
 TL, TW = 2.6, 0.94
 S0, D = Vector((0.10, 1.05)), Vector((0.10, 1.0)).normalized()
 Nrm = Vector((-D.y, D.x))
 rows, cols = int(TL / 0.04) + 1, int(TW / 0.035) + 1
 throw = grid("NB_Throw", rows, cols,
              lambda i, j: (*(S0 + D * (TL * i / (rows - 1)) + Nrm * (-TW / 2 + TW * j / (cols - 1))), 1.25 + 0.02 * math.sin(i * 0.5) * math.sin(j * 0.9)),
-             lambda i, j: (TW * j / (cols - 1), TL * i / (rows - 1)), "Tulle", "Drapes")
+             lambda i, j: (TW * j / (cols - 1), TL * i / (rows - 1)), ["Tulle", "Lace"], "Drapes",
+             mat_fn=lambda i, j: 1 if (j < 2 or j >= cols - 3 or i >= rows - 4) else 0)
 cloth(throw, 0.05, 5, 0.03, 2.0, 7)
 simulate(hang + [throw])
 
-# velvet back cloth behind the headboard (static pleats) and lace valance (scalloped swags)
+# lace valance (scalloped swags) around the top, in front of the curtain heads
 def ribbon(name, p0, p1, ztop, nrm, swags, dmin, dmax, mat, rows=10, pleat=0.05, amp=(0.006, 0.014)):
     L = (Vector(p1) - Vector(p0)).length
     cols = int(L / 0.012) + 1
@@ -449,17 +729,15 @@ def ribbon(name, p0, p1, ztop, nrm, swags, dmin, dmax, mat, rows=10, pleat=0.05,
         off = a * math.sin(2 * math.pi * u * L / pleat)
         return (p0[0] + (p1[0] - p0[0]) * u + nrm[0] * off, p0[1] + (p1[1] - p0[1]) * u + nrm[1] * off, ztop - drop * r)
     return grid(name, rows, cols, pos, lambda i, j: (L * j / (cols - 1), i / (rows - 1) * dmax), mat, "Drapes")
-ribbon("NB_Valance_Foot", (-1.18, 2.507), (1.18, 2.507), 3.315, (0, 1), 3, 0.16, 0.30, "Lace")
-ribbon("NB_Valance_L", (-1.187, -0.03), (-1.187, 2.50), 3.315, (1, 0), 3, 0.16, 0.30, "Lace")
-ribbon("NB_Valance_R", (1.187, -0.03), (1.187, 2.50), 3.315, (1, 0), 3, 0.16, 0.30, "Lace")
-ribbon("NB_BackCloth", (-1.03, -0.004), (1.03, -0.004), Z_TEST, (0, 1), 1, 3.0, 3.0, "Velvet", rows=6, pleat=0.11, amp=(0.010, 0.012))
+ribbon("NB_Valance_Foot", (-1.18, 2.507), (1.18, 2.507), 3.315, (0, 1), 4, 0.18, 0.34, "Lace")
+ribbon("NB_Valance_L", (-1.187, -0.03), (-1.187, 2.50), 3.315, (1, 0), 4, 0.18, 0.34, "Lace")
+ribbon("NB_Valance_R", (1.187, -0.03), (1.187, 2.50), 3.315, (1, 0), 4, 0.18, 0.34, "Lace")
 
-# oxblood satin tie-backs around the gathered lace at each tie
+# oxblood satin tie-backs around each gathered curtain
 bmt = bmesh.new()
-for sx in (-1, 1):
-    for c, ax in (((sx * 1.19, 0.20, 1.12), 'X'), ((sx * 1.00, 2.60, 1.16), 'Y')):
-        bmesh.ops.create_cone(bmt, cap_ends=False, cap_tris=False, segments=24, radius1=0.10, radius2=0.10, depth=0.045,
-                              matrix=Matrix.Translation(c), calc_uvs=True)
+for x, y in ties:
+    bmesh.ops.create_cone(bmt, cap_ends=False, cap_tris=False, segments=24, radius1=0.09, radius2=0.09, depth=0.045,
+                          matrix=Matrix.Translation((x, y, ZTIE)), calc_uvs=True)
 finish("NB_TieBacks", bmt, ["SatinOxblood"], "Drapes")
 
 # ---------------------------------------------------------------- cleanup, save, merge, export
@@ -491,7 +769,7 @@ for g, objs in GROUPS.items():
         bpy.ops.object.join()
     act.name = "SM_NoirBed_" + g; act.data.name = act.name
     final.append(act)
-    log(act.name, "verts", len(act.data.vertices), "mats", [m.name for m in act.data.materials])
+    log(act.name, "verts", len(act.data.vertices), "tris", sum(len(p.vertices) - 2 for p in act.data.polygons), "mats", [m.name for m in act.data.materials])
 
 for o in scene.objects: o.select_set(o in final)
 fbx = os.path.join(OUT, "NoirBed.fbx")
@@ -501,22 +779,34 @@ bpy.ops.export_scene.fbx(filepath=fbx, use_selection=True, object_types={'MESH'}
 log("exported", fbx, os.path.getsize(fbx))
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "noir_bed.blend"))
 
-# quick workbench preview
-try:
-    cam = bpy.data.objects.new("PreviewCam", bpy.data.cameras.new("PreviewCam")); coll.objects.link(cam)
-    cam.location = (3.4, 5.4, 2.3)
-    d = Vector((0.0, 1.25, 1.45)) - cam.location
-    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-    cam.data.lens = 32
+# workbench previews: overall (materials), back panel (clay + cavity), seat side (materials)
+def shot(fname, loc, target, lens, clay=False, res=(1200, 1500)):
+    cam = bpy.data.objects.get("PreviewCam")
+    if cam is None:
+        cam = bpy.data.objects.new("PreviewCam", bpy.data.cameras.new("PreviewCam")); coll.objects.link(cam)
+    cam.location = loc
+    cam.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    cam.data.lens = lens
     scene.camera = cam
     scene.render.engine = 'BLENDER_WORKBENCH'
     sh = scene.display.shading
-    sh.light = 'STUDIO'; sh.color_type = 'MATERIAL'; sh.show_cavity = True; sh.show_shadows = True
-    scene.render.resolution_x, scene.render.resolution_y = 1200, 1500
-    w = bpy.data.worlds.new("W"); scene.world = w; w.color = (0.55, 0.55, 0.58)
-    scene.render.filepath = os.path.join(OUT, "noir_bed_preview.png")
+    sh.light = 'STUDIO'; sh.show_cavity = True; sh.show_shadows = True
+    sh.cavity_type = 'BOTH'
+    if clay:
+        sh.color_type = 'SINGLE'; sh.single_color = (0.80, 0.77, 0.72)
+    else:
+        sh.color_type = 'MATERIAL'
+    scene.render.resolution_x, scene.render.resolution_y = res
+    if scene.world is None:
+        w = bpy.data.worlds.new("W"); scene.world = w
+    scene.world.color = (0.55, 0.55, 0.58)
+    scene.render.filepath = os.path.join(OUT, fname)
     bpy.ops.render.render(write_still=True)
-    log("preview written")
+    log("preview", fname)
+try:
+    shot("noir_bed_preview.png", (3.6, 5.6, 2.5), (0.25, 1.2, 1.55), 32)
+    shot("noir_bed_preview_back.png", (0.0, 2.25, 2.05), (0.0, 0.0, 2.02), 26, clay=True, res=(1400, 1500))
+    shot("noir_bed_preview_seat.png", (3.4, 1.0, 1.35), (1.2, 1.25, 0.75), 30, res=(1500, 1100))
 except Exception as e:
     log("preview failed:", e)
 log("DONE")

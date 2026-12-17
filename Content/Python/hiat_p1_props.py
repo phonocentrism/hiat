@@ -33,7 +33,7 @@ if fr:
     yaw = 90.0 if foot_neg_y else -90.0                   # turn the foot to +X (east, into the room)
     behind = bb.max.y if foot_neg_y else -bb.min.y        # how far the head end sits behind the pivot
     loc = (200 + behind + 1.0, 895, 0)
-    for part in ("Frame", "Bedding", "Drapes", "Bench"):
+    for part in ("Frame", "Bedding", "Drapes"):     # v3: the seat is part of the frame, no separate bench
         if unreal.EditorAssetLibrary.does_asset_exist("/Game/Hiat/Props/Bed/NoirBed_SM_NoirBed_" + part):
             put("/Game/Hiat/Props/Bed/NoirBed_SM_NoirBed_" + part, loc, yaw, 1.0, "NoirBed_" + part, "Props/Bed")
 

@@ -30,7 +30,7 @@ MATS = {n: unreal.load_asset("/Game/Hiat/Materials/MI_NoirBed_" + n) for n in
         ("Ebony", "Brass", "Inlay", "Velvet", "Lace", "Tulle", "SilkBlack", "SatinOxblood")}
 sme = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 report = {"fbx": FBX, "imported": imported, "meshes": {}}
-for part in ("Frame", "Bedding", "Drapes", "Bench"):
+for part in ("Frame", "Bedding", "Drapes"):
     p = DEST + "/NoirBed_SM_NoirBed_" + part
     sm = unreal.load_asset(p)
     if not sm:
@@ -41,9 +41,15 @@ for part in ("Frame", "Bedding", "Drapes", "Bench"):
         key = next((k for k in MATS if n.lower().startswith(k.lower())), None)
         if key: sm.set_material(i, MATS[key])
         slots.append([n, key])
-    if part in ("Frame", "Bedding", "Bench"):
+    if part == "Bedding":
         sme.remove_collisions(sm)
         sme.add_simple_collisions(sm, unreal.ScriptingCollisionShapeType.BOX)
+    if part == "Frame":   # v3 frame carries the built-in seat: per-poly collision so the seat can be reached
+        sme.remove_collisions(sm)
+        try:
+            sm.get_editor_property("body_setup").set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+        except Exception as e:
+            unreal.log_warning("HIAT complex-as-simple failed: %s" % e)
     b = sm.get_bounding_box()
     report["meshes"][part] = {"slots": slots, "min": [b.min.x, b.min.y, b.min.z], "max": [b.max.x, b.max.y, b.max.z]}
     EAL.save_asset(p)
