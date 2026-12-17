@@ -82,6 +82,10 @@ dbg = sp(m, "DebugNoMask", 0.0, -1500, 1120)
 atmo = X(m, unreal.MaterialExpressionSkyAtmosphereLightDirection, -1500, 1200, light_index=0)
 useatmo = sp(m, "UseAtmosphereSun", 1.0, -1500, 1280)
 epow = sp(m, "EnergyPow", 1.0, -1500, 1360); nearf = sp(m, "NearFade", 300.0, -1500, 1440)
+# Forward scattering (Henyey-Greenstein): motes glow when you look toward the sun through a beam and fade when the sun
+# is beside or behind you (a uniform glow made the up-and-away views read as a starfield). Normalised to 1 at
+# PhaseRefCos (0.5 = 60 degrees off the light, about the window-facing shafts view); PhaseG 0 = the old uniform look.
+phg = sp(m, "PhaseG", 0.65, -1500, 1520); phr = sp(m, "PhaseRefCos", 0.5, -1500, 1600); phx = sp(m, "PhaseMax", 3.0, -1500, 1680)
 WPO = """float s = lerp(SMin, SMax, UV1.x * UV1.x);
 float d = length(Rel);
 float se = max(s, d * MinPix);                 // never smaller than about a pixel and a half: no shimmer
@@ -124,12 +128,17 @@ float d = length(Rel);
 float se = max(s, d * MinPix);
 float energy = pow(saturate(s / se), 2.0 * EPow);
 float nearv = saturate((d - 25.0) / max(NearF, 1.0));
+float cosT = -dot(Ld, Rel / max(d, 1.0));       // angle between the light's travel and the path to the camera
+float g2 = PhG * PhG;
+float hg = (1.0 - g2) / pow(max(1.0 + g2 - 2.0 * PhG * cosT, 1e-4), 1.5);
+float hr = (1.0 - g2) / pow(max(1.0 + g2 - 2.0 * PhG * PhRef, 1e-4), 1.5);
+float phase = min(hg / hr, PhMax);
 float r = length(UV0 - 0.5) * 2.0;
 float dotv = saturate(1.0 - r); dotv *= dotv;
 float tw = 0.55 + 0.45 * sin(T * (1.5 + 2.5 * UV1.x) + UV1.y * 40.0);
-return Col.rgb * Inten * mask * dotv * tw * energy * nearv;"""
-em = custom(m, -1000, 800, "BeamMotes", EM, ["UV2", "UV3", "Drift", "Sun", "UV0", "UV1", "T", "Rel", "SMin", "SMax", "MinPix", "Col", "Inten", "Dbg", "Atmo", "UseAtmo", "EPow", "NearF"], F3)
-for src, pin in ((uv2, "UV2"), (uv3, "UV3"), (drift, "Drift"), (sun, "Sun"), (uv0, "UV0"), (uv1, "UV1"), (tm, "T"), (rel, "Rel"), (smin, "SMin"), (smax, "SMax"), (minpix, "MinPix"), (col, "Col"), (inten, "Inten"), (dbg, "Dbg"), (atmo, "Atmo"), (useatmo, "UseAtmo"), (epow, "EPow"), (nearf, "NearF")):
+return Col.rgb * Inten * mask * dotv * tw * energy * nearv * phase;"""
+em = custom(m, -1000, 800, "BeamMotes", EM, ["UV2", "UV3", "Drift", "Sun", "UV0", "UV1", "T", "Rel", "SMin", "SMax", "MinPix", "Col", "Inten", "Dbg", "Atmo", "UseAtmo", "EPow", "NearF", "PhG", "PhRef", "PhMax"], F3)
+for src, pin in ((uv2, "UV2"), (uv3, "UV3"), (drift, "Drift"), (sun, "Sun"), (uv0, "UV0"), (uv1, "UV1"), (tm, "T"), (rel, "Rel"), (smin, "SMin"), (smax, "SMax"), (minpix, "MinPix"), (col, "Col"), (inten, "Inten"), (dbg, "Dbg"), (atmo, "Atmo"), (useatmo, "UseAtmo"), (epow, "EPow"), (nearf, "NearF"), (phg, "PhG"), (phr, "PhRef"), (phx, "PhMax")):
     C(src, em, pin)
 MEL.connect_material_property(wpo, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
 MEL.connect_material_property(em, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
