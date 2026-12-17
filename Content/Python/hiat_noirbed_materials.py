@@ -47,6 +47,7 @@ bc = X(m, unreal.MaterialExpressionMultiply, -400, -100); C(lp, "", bc, "A"); C(
 MEL.connect_material_property(bc, "", unreal.MaterialProperty.MP_BASE_COLOR)
 MEL.connect_material_property(sparam(m, "Roughness", 0.5, -400, 200), "", unreal.MaterialProperty.MP_ROUGHNESS)
 MEL.connect_material_property(sparam(m, "Metallic", 0.0, -400, 300), "", unreal.MaterialProperty.MP_METALLIC)
+MEL.connect_material_property(sparam(m, "Specular", 0.5, -400, 400), "", unreal.MaterialProperty.MP_SPECULAR)
 MEL.recompile_material(m); EAL.save_asset(DIR + "/M_Hiat_Surface")
 SURF = m
 
@@ -104,12 +105,12 @@ mi("MI_NoirBed_Brass", SURF, {"BaseColor": (0.42, 0.30, 0.12), "SheenColor": (0.
    {"SheenAmount": 0.0, "Roughness": 0.36, "Metallic": 1.0, "DetailAmount": 0.25, "DetailScale": 4.0})
 mi("MI_NoirBed_Inlay", SURF, {"BaseColor": (0.055, 0.004, 0.008), "SheenColor": (0.16, 0.03, 0.04)},
    {"SheenAmount": 0.4, "SheenPower": 4.0, "Roughness": 0.16, "DetailAmount": 0.2, "DetailScale": 3.0})
-mi("MI_NoirBed_Velvet", SURF, {"BaseColor": (0.006, 0.0045, 0.0045), "SheenColor": (0.085, 0.06, 0.055)},
-   {"SheenAmount": 1.0, "SheenPower": 3.0, "Roughness": 0.85})
-mi("MI_NoirBed_SilkBlack", SURF, {"BaseColor": (0.008, 0.008, 0.010), "SheenColor": (0.07, 0.07, 0.085)},
-   {"SheenAmount": 0.6, "SheenPower": 2.0, "Roughness": 0.22})
-mi("MI_NoirBed_SatinOxblood", SURF, {"BaseColor": (0.032, 0.0015, 0.004), "SheenColor": (0.15, 0.018, 0.026)},
-   {"SheenAmount": 0.75, "SheenPower": 2.5, "Roughness": 0.3})
+mi("MI_NoirBed_Velvet", SURF, {"BaseColor": (0.004, 0.003, 0.003), "SheenColor": (0.05, 0.035, 0.035)},
+   {"SheenAmount": 0.9, "SheenPower": 3.5, "Roughness": 0.95, "Specular": 0.12})
+mi("MI_NoirBed_SilkBlack", SURF, {"BaseColor": (0.006, 0.006, 0.007), "SheenColor": (0.045, 0.045, 0.055)},
+   {"SheenAmount": 0.45, "SheenPower": 2.0, "Roughness": 0.3, "Specular": 0.35})
+mi("MI_NoirBed_SatinOxblood", SURF, {"BaseColor": (0.03, 0.0012, 0.0035), "SheenColor": (0.075, 0.007, 0.012)},
+   {"SheenAmount": 0.6, "SheenPower": 3.0, "Roughness": 0.32, "Specular": 0.4})
 mi("MI_NoirBed_Lace", VEIL, {"Color": (0.006, 0.006, 0.007)},
    {"Density": 0.42, "FresnelBoost": 0.4, "MotifFreq": 16.0, "MotifAmount": 0.6, "Roughness": 0.5})
 mi("MI_NoirBed_Tulle", VEIL, {"Color": (0.005, 0.005, 0.006)},
