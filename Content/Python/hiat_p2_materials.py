@@ -6,8 +6,9 @@
 # (1040, 895, 0), unrotated, scale 1. The sun direction comes live from the atmosphere sun (SkyAtmosphereLightDirection),
 # so the beams follow Ultra Dynamic Sky's time of day; the SunDir parameter is only the fallback when no atmosphere sun
 # exists (or UseAtmosphereSun = 0).
-# Brightness: a mote smaller than MinPixel is drawn bigger and dimmer (EnergyPow 2 = energy-conserving, so far motes
-# vanish; lower reads better at room scale). Motes closer than about NearFade cm fade out instead of blooming.
+# Brightness: a mote smaller than MinPixel is drawn bigger and dimmer. EnergyPow 1 = energy-conserving (a far mote
+# keeps its total light, so it fades with distance); lower keeps far motes brighter. Motes closer than about NearFade cm
+# fade out instead of blooming into big bright dots.
 import unreal
 MEL = unreal.MaterialEditingLibrary
 AT = unreal.AssetToolsHelpers.get_asset_tools()
@@ -73,14 +74,14 @@ def view_axis(v, y):
     C(k, t, "Input")
     return t
 camr = view_axis((1, 0, 0), 300); camu = view_axis((0, 1, 0), 420)
-smin = sp(m, "SizeMin", 0.25, -1500, 540); smax = sp(m, "SizeMax", 0.9, -1500, 620)
+smin = sp(m, "SizeMin", 0.25, -1500, 540); smax = sp(m, "SizeMax", 0.65, -1500, 620)
 drift = sp(m, "Drift", 9.0, -1500, 700); minpix = sp(m, "MinPixel", 0.0021, -1500, 780)
 sun = vp(m, "SunDir", (-0.259, -0.761, -0.595), -1500, 860)
-col = vp(m, "SunColor", (1.0, 0.86, 0.68), -1500, 960); inten = sp(m, "Intensity", 12000.0, -1500, 1040)
+col = vp(m, "SunColor", (1.0, 0.86, 0.68), -1500, 960); inten = sp(m, "Intensity", 10000.0, -1500, 1040)
 dbg = sp(m, "DebugNoMask", 0.0, -1500, 1120)
 atmo = X(m, unreal.MaterialExpressionSkyAtmosphereLightDirection, -1500, 1200, light_index=0)
 useatmo = sp(m, "UseAtmosphereSun", 1.0, -1500, 1280)
-epow = sp(m, "EnergyPow", 1.0, -1500, 1360); nearf = sp(m, "NearFade", 120.0, -1500, 1440)
+epow = sp(m, "EnergyPow", 1.0, -1500, 1360); nearf = sp(m, "NearFade", 300.0, -1500, 1440)
 WPO = """float s = lerp(SMin, SMax, UV1.x * UV1.x);
 float d = length(Rel);
 float se = max(s, d * MinPix);                 // never smaller than about a pixel and a half: no shimmer
@@ -135,5 +136,7 @@ MEL.connect_material_property(em, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
 MEL.recompile_material(m); EAL.save_asset(p); report["dust"] = p
 ip = DIR + "/MI_Hiat_BeamDust"
 mi = unreal.load_asset(ip) if EAL.does_asset_exist(ip) else AT.create_asset("MI_Hiat_BeamDust", DIR, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-MEL.set_material_instance_parent(mi, m); EAL.save_asset(ip); report["dust_mi"] = ip
+MEL.set_material_instance_parent(mi, m)
+MEL.clear_all_material_instance_parameters(mi)        # the graph defaults above are the tuned look
+EAL.save_asset(ip, only_if_is_dirty=False); report["dust_mi"] = ip   # clearing does not mark it dirty
 print("HIAT_P2_MATS " + str(report))
