@@ -24,3 +24,9 @@ Content/__ExternalActors__/*
 Content/__ExternalObjects__/*
 !Content/__ExternalObjects__/Hiat/
 
+
+# Blender scratch runs
+SourceArt/Bed/test/
+SourceArt/Bed/v1/
+SourceArt/**/log.txt
+*.blend1
