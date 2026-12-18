@@ -82,6 +82,9 @@ M = {
 # the window sun at 11:00.
 VELVET_BLACK = mi("MI_Hiat_VelvetBlack", "M_Hiat_Surface", {"BaseColor": (0.0045, 0.0012, 0.0016), "SheenColor": (0.028, 0.008, 0.010)},
                   {"SheenAmount": 0.85, "SheenPower": 3.5, "Roughness": 0.95, "Specular": 0.06, "DetailAmount": 0.0})
+# candle wax: the M5VFXVOL2 candle mesh has an empty material slot, so the candles drew the engine default (lavender-grey)
+CANDLE_WAX = mi("MI_Hiat_CandleWax", "M_Hiat_Surface", {"BaseColor": (0.66, 0.58, 0.45), "SheenColor": (0.95, 0.80, 0.55)},
+                {"SheenAmount": 0.3, "SheenPower": 2.0, "Roughness": 0.42, "Specular": 0.35, "DetailAmount": 0.0})
 
 # ---------------------------------------------------------------- meshes
 t_sm = import_fbx(SA + "OrientalTable.fbx", DEST, collision=True)
@@ -177,6 +180,10 @@ for it in L["items"]:
             m = unreal.load_asset(mp.split(".")[0])
             if m:
                 comp.set_material(k, m)
+    if it["kind"] == "candle":
+        for k in range(comp.get_num_materials()):
+            if comp.get_material(k) is None:
+                comp.set_material(k, unreal.load_asset(CANDLE_WAX))
     acts.append((it, a))
 
 
