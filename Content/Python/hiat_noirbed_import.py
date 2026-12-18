@@ -44,7 +44,7 @@ for part in ("Frame", "Bedding", "Drapes"):
         slots.append([n, key])
     has_ucx = sme.get_simple_collision_count(sm) > 0      # v7 ships UCX_ boxes sized for the player capsule: keep them
     report.setdefault("ucx", {})[part] = sme.get_simple_collision_count(sm)
-    report.setdefault("sockets", {})[part] = [str(s.socket_name) for s in sm.get_editor_property("sockets")]
+    report.setdefault("sockets", {})[part] = [str(s.socket_name) for s in sm.get_sockets_by_tag("")]   # "sockets" is protected in UE 5.9
     if part == "Bedding" and not has_ucx:
         sme.remove_collisions(sm)
         sme.add_simple_collisions(sm, unreal.ScriptingCollisionShapeType.BOX)
