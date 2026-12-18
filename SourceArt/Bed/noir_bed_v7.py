@@ -671,7 +671,9 @@ box(bm, -DW, DW, GY - 0.03, GY + 0.05, ZP, ZP + 0.025, B, 0.004)                
 for sx in (-1, 1):
     fret('y', GY, 0.024, min(sx * XI, sx * W2) + PS, max(sx * XI, sx * W2) - PS, ZP, ZC, cell=0.075)
     COL.append(("gatejamb", (min(sx * DW, sx * W2), max(sx * DW, sx * W2), GY - 0.02, GY + 0.05, ZP, ZC)))
-COL.append(("gatelintel", (-DW, DW, GY - 0.02, GY + 0.05, GC[1] + math.sqrt(GR0 ** 2 - DW ** 2), ZC)))
+# no lintel collision: a capsule stepping up from the step onto the platform (right under the gate) needs ~2.74 m;
+# the canopy box at ZC caps it, and the visible arch apex (2.54 m) only grazes the top of the capsule during the step
+COL.append(("gatelintel", (-DW, DW, GY - 0.02, GY + 0.05, ZC - 0.03, ZC)))
 
 # ---------------------------------------------------------------- side cornices, canopy, hanging spandrels
 for sx in (-1, 1):
