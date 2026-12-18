@@ -223,8 +223,8 @@ def mi(name, parent, vec=None, sca=None, texp=None):
 mi("MI_NoirBed_Ebony", w, {"ColorDark": (0.0035, 0.0028, 0.0026), "ColorLight": (0.024, 0.017, 0.013)},
    {"GrainScale": 14.0, "GrainStretch": 5.0, "GrainContrast": 2.0, "Roughness": 0.35, "PoreRoughness": 0.3,
     "PoreDarken": 0.3, "MottleAmount": 0.5, "ClearCoatRoughness": 0.07})
-mi("MI_NoirBed_Rosewood", w, {"ColorDark": (0.006, 0.0022, 0.0018), "ColorLight": (0.032, 0.012, 0.008)},
-   {"GrainScale": 30.0, "GrainStretch": 4.0, "GrainContrast": 1.6, "Roughness": 0.38, "PoreRoughness": 0.35,
+mi("MI_NoirBed_Rosewood", w, {"ColorDark": (0.0045, 0.0017, 0.0014), "ColorLight": (0.042, 0.015, 0.010)},
+   {"GrainScale": 26.0, "GrainStretch": 4.0, "GrainContrast": 1.3, "Roughness": 0.38, "PoreRoughness": 0.35,
     "PoreDarken": 0.55, "MottleAmount": 0.7, "ClearCoatRoughness": 0.08})
 mi("MI_NoirBed_Satinwood", w, {"ColorDark": (0.07, 0.05, 0.028), "ColorLight": (0.20, 0.15, 0.09)},
    {"GrainScale": 24.0, "GrainStretch": 4.0, "GrainContrast": 1.2, "Roughness": 0.32, "PoreRoughness": 0.25,
@@ -236,7 +236,7 @@ mi("MI_NoirBed_Teak", w, {"ColorDark": (0.012, 0.007, 0.0045), "ColorLight": (0.
 mi("MI_NoirBed_Tulle", t, {"Color": (0.003, 0.003, 0.0035), "SheenColor": (0.02, 0.019, 0.022)},
    {"Tiling": 24.0, "Gain": 1.25, "FresnelBoost": 1.6, "SheenAmount": 0.5, "Roughness": 0.6, "Specular": 0.25})
 mi("MI_NoirBed_Lace", t, {"Color": (0.0035, 0.0035, 0.004), "SheenColor": (0.022, 0.02, 0.024)},
-   {"Tiling": 14.0, "Gain": 1.1, "FresnelBoost": 1.0, "SheenAmount": 0.5, "Roughness": 0.6, "Specular": 0.25},
+   {"Tiling": 14.0, "Gain": 1.1, "FresnelBoost": 1.0, "SheenAmount": 0.25, "Roughness": 0.7, "Specular": 0.12},
    {"NetTex": tex["T_Bed_Lace"]})
 
 extra = sorted(dirty() - before - {s.rsplit(".", 1)[0] for s in saved})
