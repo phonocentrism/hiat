@@ -1,0 +1,2863 @@
+[
+ {
+  "f": "YKBKGN4503",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/2W/YKBKGN4503JSFSCT7EEU4B",
+  "cls": "StaticMeshActor",
+  "label": "tea_set_01_teapot_01_lid_tea_set_01_0",
+  "folder": "None",
+  "loc": [
+   683.999,
+   805.15,
+   69.6713
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -122.1513
+  ],
+  "scale": [
+   0.7917,
+   0.7917,
+   0.7917
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_tea_set_01_teapot_01_lid_tea_set_01_0.SM_tea_set_01_teapot_01_lid_tea_set_01_0",
+  "mats": []
+ },
+ {
+  "f": "9968H0HPBE",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/6J/9968H0HPBE3LZJ5VEZ75I5",
+  "cls": "StaticMeshActor",
+  "label": "SM_CHESS_obj3",
+  "folder": "None",
+  "loc": [
+   655.5685,
+   818.0524,
+   72.3675
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -36.6234
+  ],
+  "scale": [
+   3.3981,
+   3.3981,
+   3.3981
+  ],
+  "mesh": "/Game/Project/Props/Chess/Meshes/SM_CHESS_obj.SM_CHESS_obj",
+  "mats": [
+   "/Game/Project/Props/Chess/Materials/MI_UZOR_001_TwoSided.MI_UZOR_001_TwoSided",
+   "/Game/Project/Props/Chess/Materials/MI_SHESS_TwoSided.MI_SHESS_TwoSided"
+  ]
+ },
+ {
+  "f": "XQMNGOIO9V",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/8Q/XQMNGOIO9VHNETI5UE0W9F",
+  "cls": "StaticMeshActor",
+  "label": "Lid_lambert1_0",
+  "folder": "None",
+  "loc": [
+   704.3639,
+   900.0816,
+   75.7083
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -94.2754
+  ],
+  "scale": [
+   1.7307,
+   1.7307,
+   1.7307
+  ],
+  "mesh": "/Game/Project/Props/InkPen/Meshes/SM_Lid_lambert1_0.SM_Lid_lambert1_0",
+  "mats": []
+ },
+ {
+  "f": "ZVJJ764522",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/TO/ZVJJ764522WXGLJAD4U1GP",
+  "cls": "StaticMeshActor",
+  "label": "Object_81",
+  "folder": "None",
+  "loc": [
+   680.8628,
+   846.255,
+   77.8735
+  ],
+  "rot": [
+   0.2174,
+   -45.414,
+   -84.6673
+  ],
+  "scale": [
+   0.8406,
+   0.8406,
+   0.8406
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_6.SM_Object_6",
+  "mats": []
+ },
+ {
+  "f": "8JEGI53UAB",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/L1/8JEGI53UABLWIDYM6TBD6L",
+  "cls": "StaticMeshActor",
+  "label": "Object_74",
+  "folder": "None",
+  "loc": [
+   678.0454,
+   855.7513,
+   77.8803
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -82.1332
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_2_v2.SM_Object_2_v2",
+  "mats": []
+ },
+ {
+  "f": "VJHXP3DVEZ",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/O5/VJHXP3DVEZV6F87MA48ZYO",
+  "cls": "StaticMeshActor",
+  "label": "Object_77",
+  "folder": "None",
+  "loc": [
+   678.0454,
+   855.7513,
+   77.8803
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -82.1332
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_3_v4.SM_Object_3_v4",
+  "mats": []
+ },
+ {
+  "f": "IX2J2TE86X",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/1E/IX2J2TE86XQ1V72MW80CS4",
+  "cls": "StaticMeshActor",
+  "label": "Object_142",
+  "folder": "None",
+  "loc": [
+   671.4168,
+   894.9285,
+   77.9916
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -184.1939
+  ],
+  "scale": [
+   0.04,
+   0.04,
+   0.04
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_2.SM_Object_2",
+  "mats": []
+ },
+ {
+  "f": "3TBUKX1NDB",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/1V/3TBUKX1NDBLMI5529K70A0",
+  "cls": "StaticMeshActor",
+  "label": "Object_142",
+  "folder": "None",
+  "loc": [
+   671.3414,
+   895.1649,
+   78.2846
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   176.9672
+  ],
+  "scale": [
+   0.0313,
+   0.0313,
+   0.0313
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_2.SM_Object_2",
+  "mats": []
+ },
+ {
+  "f": "ONUR9JRMW3",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/JC/ONUR9JRMW3AWYT7U91J0Z4",
+  "cls": "StaticMeshActor",
+  "label": "Object_80",
+  "folder": "None",
+  "loc": [
+   680.9583,
+   844.4158,
+   78.3466
+  ],
+  "rot": [
+   0.9358,
+   44.6456,
+   -80.5371
+  ],
+  "scale": [
+   0.8406,
+   0.8406,
+   0.8406
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_5_v2.SM_Object_5_v2",
+  "mats": []
+ },
+ {
+  "f": "RLY0BRJWTH",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/NU/RLY0BRJWTH7MYT8RVM0Y2S",
+  "cls": "StaticMeshActor",
+  "label": "Object_78",
+  "folder": "None",
+  "loc": [
+   680.9583,
+   844.4158,
+   78.3466
+  ],
+  "rot": [
+   0.9358,
+   44.6456,
+   -80.5371
+  ],
+  "scale": [
+   0.8406,
+   0.8406,
+   0.8406
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_4_v2.SM_Object_4_v2",
+  "mats": []
+ },
+ {
+  "f": "X7S0RQFH6E",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/5T/X7S0RQFH6EI01JWHLYOUGL",
+  "cls": "StaticMeshActor",
+  "label": "Nib_lambert1_0",
+  "folder": "None",
+  "loc": [
+   707.9987,
+   892.9116,
+   78.4238
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -258.3554
+  ],
+  "scale": [
+   1.7307,
+   1.7307,
+   1.7307
+  ],
+  "mesh": "/Game/Project/Props/InkPen/Meshes/SM_Nib_lambert1_0.SM_Nib_lambert1_0",
+  "mats": []
+ },
+ {
+  "f": "I9Q8WRZ8OI",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/VR/I9Q8WRZ8OIZ922N7SZ5PQ1",
+  "cls": "StaticMeshActor",
+  "label": "Handle_lambert1_0",
+  "folder": "None",
+  "loc": [
+   707.9987,
+   892.9116,
+   78.4238
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -258.3554
+  ],
+  "scale": [
+   1.7307,
+   1.7307,
+   1.7307
+  ],
+  "mesh": "/Game/Project/Props/InkPen/Meshes/SM_Handle_lambert1_0.SM_Handle_lambert1_0",
+  "mats": []
+ },
+ {
+  "f": "HBBHA27JVK",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/Q5/HBBHA27JVKW4M2HXCU3MQU",
+  "cls": "StaticMeshActor",
+  "label": "Grip_lambert1_0",
+  "folder": "None",
+  "loc": [
+   707.9987,
+   892.9116,
+   78.4238
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -258.3554
+  ],
+  "scale": [
+   1.7307,
+   1.7307,
+   1.7307
+  ],
+  "mesh": "/Game/Project/Props/InkPen/Meshes/SM_Grip_lambert1_0.SM_Grip_lambert1_0",
+  "mats": []
+ },
+ {
+  "f": "3I8NGK8XJJ",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/MZ/3I8NGK8XJJXMQM71SKFFO9",
+  "cls": "StaticMeshActor",
+  "label": "tea_set_01_teapot_01_tea_set_01_0",
+  "folder": "None",
+  "loc": [
+   701.4103,
+   808.453,
+   78.5034
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   29.9447
+  ],
+  "scale": [
+   0.7912,
+   0.7912,
+   0.7912
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_tea_set_01_teapot_01_tea_set_01_0.SM_tea_set_01_teapot_01_tea_set_01_0",
+  "mats": []
+ },
+ {
+  "f": "DEZIL15OPH",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/DG/DEZIL15OPH5JAQG8WOCOFX",
+  "cls": "StaticMeshActor",
+  "label": "Candlestick_Material_1",
+  "folder": "None",
+  "loc": [
+   701.909,
+   909.4831,
+   78.5052
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   40.5756
+  ],
+  "scale": [
+   0.0003,
+   0.0003,
+   0.0003
+  ],
+  "mesh": "/Game/HorrorNotes/Mesh/Candlestick_Material_0.Candlestick_Material_0",
+  "mats": []
+ },
+ {
+  "f": "5GRXP4HKR7",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/WT/5GRXP4HKR7X6GBTQGWVWNX",
+  "cls": "StaticMeshActor",
+  "label": "dining_tools1",
+  "folder": "None",
+  "loc": [
+   698.4262,
+   941.4296,
+   78.5337
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   152.7702
+  ],
+  "scale": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_dining_tools1.SM_dining_tools1",
+  "mats": []
+ },
+ {
+  "f": "NE99R9QVMY",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/XF/NE99R9QVMYYV4O27SS6RX2",
+  "cls": "StaticMeshActor",
+  "label": "Object_115",
+  "folder": "None",
+  "loc": [
+   649.9725,
+   885.3347,
+   78.5966
+  ],
+  "rot": [
+   -90.2899,
+   0.5426,
+   -26.558
+  ],
+  "scale": [
+   0.5795,
+   0.5795,
+   0.5795
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_3.SM_Object_3",
+  "mats": []
+ },
+ {
+  "f": "S5TA5EDVS3",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/NT/S5TA5EDVS35H9EKCIF0WNW",
+  "cls": "StaticMeshActor",
+  "label": "Object_117",
+  "folder": "None",
+  "loc": [
+   649.9725,
+   885.3347,
+   78.5966
+  ],
+  "rot": [
+   -90.2899,
+   0.5426,
+   -26.558
+  ],
+  "scale": [
+   0.5795,
+   0.5795,
+   0.5795
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_5_v3.SM_Object_5_v3",
+  "mats": []
+ },
+ {
+  "f": "M0J29AIE6O",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/T5/M0J29AIE6OPE166QKWD5XT",
+  "cls": "StaticMeshActor",
+  "label": "dining_tools2",
+  "folder": "None",
+  "loc": [
+   689.6946,
+   908.1943,
+   78.6045
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   197.488
+  ],
+  "scale": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_dining_tools2.SM_dining_tools2",
+  "mats": []
+ },
+ {
+  "f": "QEM2ZT0TZE",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/OP/QEM2ZT0TZES8XGYJ45C5EO",
+  "cls": "StaticMeshActor",
+  "label": "Object_113",
+  "folder": "None",
+  "loc": [
+   649.9725,
+   885.3347,
+   78.5966
+  ],
+  "rot": [
+   -90.2899,
+   0.5426,
+   -26.558
+  ],
+  "scale": [
+   0.5795,
+   0.5795,
+   0.5795
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_2_v5.SM_Object_2_v5",
+  "mats": []
+ },
+ {
+  "f": "BSJRBIKD2U",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/5P/BSJRBIKD2UCDUYDP0U6U6N",
+  "cls": "StaticMeshActor",
+  "label": "Object_116",
+  "folder": "None",
+  "loc": [
+   649.9725,
+   885.3347,
+   78.5966
+  ],
+  "rot": [
+   -90.2899,
+   0.5426,
+   -26.558
+  ],
+  "scale": [
+   0.5795,
+   0.5795,
+   0.5795
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_4_v3.SM_Object_4_v3",
+  "mats": []
+ },
+ {
+  "f": "XOUZ36XCL5",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/08/XOUZ36XCL5I1L8SK34SKFF",
+  "cls": "StaticMeshActor",
+  "label": "Line004_Cup_1_0",
+  "folder": "None",
+  "loc": [
+   641.2158,
+   799.8954,
+   78.6455
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -92.0115
+  ],
+  "scale": [
+   0.6308,
+   0.6308,
+   0.6308
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_Line004_Cup_1_0.SM_Line004_Cup_1_0",
+  "mats": []
+ },
+ {
+  "f": "2O61I65SD6",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/8F/2O61I65SD6W5FNXS2MSK0Q",
+  "cls": "StaticMeshActor",
+  "label": "Line003_Saucer_1_0",
+  "folder": "None",
+  "loc": [
+   641.2158,
+   799.8954,
+   78.6455
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -92.0115
+  ],
+  "scale": [
+   0.6308,
+   0.6308,
+   0.6308
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_Line003_Saucer_1_0.SM_Line003_Saucer_1_0",
+  "mats": []
+ },
+ {
+  "f": "FA90R8YCBP",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/UJ/FA90R8YCBPCWZM6IN6ZOOM",
+  "cls": "StaticMeshActor",
+  "label": "Object002_Tea_0",
+  "folder": "None",
+  "loc": [
+   641.2158,
+   799.8954,
+   78.6455
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -92.0115
+  ],
+  "scale": [
+   0.6308,
+   0.6308,
+   0.6308
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_Object002_Tea_0.SM_Object002_Tea_0",
+  "mats": []
+ },
+ {
+  "f": "D3KWSW3I3J",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/E4/D3KWSW3I3JQ4UJW4JA9POH",
+  "cls": "StaticMeshActor",
+  "label": "Line004_Cup_0",
+  "folder": "None",
+  "loc": [
+   641.2158,
+   799.8954,
+   78.6455
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -92.0115
+  ],
+  "scale": [
+   0.6308,
+   0.6308,
+   0.6308
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_Line004_Cup_0.SM_Line004_Cup_0",
+  "mats": []
+ },
+ {
+  "f": "CSPL6HAABM",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/LT/CSPL6HAABMQTXODQ5YMFEW",
+  "cls": "StaticMeshActor",
+  "label": "Pot_lambert1_0",
+  "folder": "None",
+  "loc": [
+   701.3557,
+   895.0762,
+   78.7147
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -94.2754
+  ],
+  "scale": [
+   1.7307,
+   1.7307,
+   1.7307
+  ],
+  "mesh": "/Game/Project/Props/InkPen/Meshes/SM_Pot_lambert1_0.SM_Pot_lambert1_0",
+  "mats": []
+ },
+ {
+  "f": "DHV353CTZH",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/YY/DHV353CTZHGK342JY96TUA",
+  "cls": "StaticMeshActor",
+  "label": "SM_untitled_obj2",
+  "folder": "None",
+  "loc": [
+   704.4004,
+   843.4815,
+   78.8189
+  ],
+  "rot": [
+   -85.1126,
+   -1.1593,
+   61.8112
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "/Game/Project/Props/Books/Meshes/SM_RING_obj.SM_RING_obj",
+  "mats": [
+   "/Game/Project/Props/Books/Materials/MI_Material_002_TwoSided.MI_Material_002_TwoSided",
+   "/Game/Project/Props/Books/Materials/MI_Material_001_TwoSided.MI_Material_001_TwoSided"
+  ]
+ },
+ {
+  "f": "EUIBD4UBSZ",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/VD/EUIBD4UBSZKGPFPET66NIV",
+  "cls": "StaticMeshActor",
+  "label": "dining_tools4",
+  "folder": "None",
+  "loc": [
+   690.5909,
+   801.7174,
+   78.8673
+  ],
+  "rot": [
+   -0.7926,
+   -1.8837,
+   141.118
+  ],
+  "scale": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_dining_tools.SM_dining_tools",
+  "mats": []
+ },
+ {
+  "f": "0ZVDB2OH82",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/QV/0ZVDB2OH82JI97IOYV88K2",
+  "cls": "StaticMeshActor",
+  "label": "scissors2",
+  "folder": "None",
+  "loc": [
+   702.2246,
+   938.3813,
+   78.9699
+  ],
+  "rot": [
+   -89.1698,
+   -0.0676,
+   216.3966
+  ],
+  "scale": [
+   0.6274,
+   0.6274,
+   0.6274
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_scissors.SM_scissors",
+  "mats": []
+ },
+ {
+  "f": "1VNH1OE53S",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/W7/1VNH1OE53SZX4UH3JK0L4T",
+  "cls": "StaticMeshActor",
+  "label": "SM_PLATE_obj",
+  "folder": "None",
+  "loc": [
+   692.3869,
+   902.7537,
+   79.1318
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   278.2673
+  ],
+  "scale": [
+   4.8866,
+   4.8866,
+   4.8866
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_PLATE_obj.SM_PLATE_obj",
+  "mats": [
+   "/Game/Project/Props/Tableware/Materials/MI_DefaultMaterial_TwoSided.MI_DefaultMaterial_TwoSided"
+  ]
+ },
+ {
+  "f": "A3JE9VW33S",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/65/A3JE9VW33S7ZPT80WECMHO",
+  "cls": "StaticMeshActor",
+  "label": "Object_85",
+  "folder": "None",
+  "loc": [
+   705.0404,
+   839.8615,
+   79.2545
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -15.6006
+  ],
+  "scale": [
+   0.0008,
+   0.0008,
+   0.0008
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_3_v3.SM_Object_3_v3",
+  "mats": []
+ },
+ {
+  "f": "RJ12Q32NPF",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/MC/RJ12Q32NPFI5NEGEZ0TXHJ",
+  "cls": "StaticMeshActor",
+  "label": "Object_87",
+  "folder": "None",
+  "loc": [
+   705.0404,
+   839.8615,
+   79.2545
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -15.6006
+  ],
+  "scale": [
+   0.0008,
+   0.0008,
+   0.0008
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_5_v4.SM_Object_5_v4",
+  "mats": []
+ },
+ {
+  "f": "S8RZ4Z94QU",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/FK/S8RZ4Z94QUI3JFO5HEXPZ8",
+  "cls": "StaticMeshActor",
+  "label": "Object_89",
+  "folder": "None",
+  "loc": [
+   705.0404,
+   839.8615,
+   79.2545
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -15.6006
+  ],
+  "scale": [
+   0.0008,
+   0.0008,
+   0.0008
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_7.SM_Object_7",
+  "mats": []
+ },
+ {
+  "f": "7SJ2YR0H0M",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/N2/7SJ2YR0H0MQFOSF89YZ0SY",
+  "cls": "StaticMeshActor",
+  "label": "Object_84",
+  "folder": "None",
+  "loc": [
+   705.0404,
+   839.8615,
+   79.2545
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -15.6006
+  ],
+  "scale": [
+   0.0008,
+   0.0008,
+   0.0008
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_2_v6.SM_Object_2_v6",
+  "mats": []
+ },
+ {
+  "f": "GV8PQ78NS5",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/XL/GV8PQ78NS5IIJ7EAXLHSR8",
+  "cls": "StaticMeshActor",
+  "label": "pierscien_64K_edit19_001_0",
+  "folder": "None",
+  "loc": [
+   705.3908,
+   839.6153,
+   79.4644
+  ],
+  "rot": [
+   88.1714,
+   -30.1558,
+   -187.9847
+  ],
+  "scale": [
+   0.0007,
+   0.0007,
+   0.0007
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_pierscien_64K_edit19_001_0.SM_pierscien_64K_edit19_001_0",
+  "mats": []
+ },
+ {
+  "f": "5PM8D0X4LV",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/3E/5PM8D0X4LVBO9GCGT8VM99",
+  "cls": "StaticMeshActor",
+  "label": "pierscien_64K_edit19_001_01",
+  "folder": "None",
+  "loc": [
+   705.3908,
+   839.6153,
+   79.4644
+  ],
+  "rot": [
+   88.1714,
+   -30.1558,
+   -187.9847
+  ],
+  "scale": [
+   0.0007,
+   0.0007,
+   0.0007
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_pierscien_64K_edit19_001_01.SM_pierscien_64K_edit19_001_01",
+  "mats": []
+ },
+ {
+  "f": "W60V5AE3HF",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/77/W60V5AE3HFME7JJB9T0BMV",
+  "cls": "StaticMeshActor",
+  "label": "kamien_duzy_0",
+  "folder": "None",
+  "loc": [
+   705.3908,
+   839.6153,
+   79.4644
+  ],
+  "rot": [
+   88.1714,
+   -30.1558,
+   -187.9847
+  ],
+  "scale": [
+   0.0007,
+   0.0007,
+   0.0007
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_kamien_duzy_0.SM_kamien_duzy_0",
+  "mats": []
+ },
+ {
+  "f": "UAQTTY4ICP",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/NM/UAQTTY4ICPI799WFQAPMJ6",
+  "cls": "StaticMeshActor",
+  "label": "kamienie_male_0",
+  "folder": "None",
+  "loc": [
+   705.3908,
+   839.6153,
+   79.4644
+  ],
+  "rot": [
+   88.1714,
+   -30.1558,
+   -187.9847
+  ],
+  "scale": [
+   0.0007,
+   0.0007,
+   0.0007
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_kamienie_male_0.SM_kamienie_male_0",
+  "mats": []
+ },
+ {
+  "f": "4VL1YQEWY9",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/3M/4VL1YQEWY9D58B5RW17T7S",
+  "cls": "StaticMeshActor",
+  "label": "perly_0",
+  "folder": "None",
+  "loc": [
+   705.3908,
+   839.6153,
+   79.4644
+  ],
+  "rot": [
+   88.1714,
+   -30.1558,
+   -187.9847
+  ],
+  "scale": [
+   0.0007,
+   0.0007,
+   0.0007
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_perly_0.SM_perly_0",
+  "mats": []
+ },
+ {
+  "f": "2ISA2JA8BN",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/VM/2ISA2JA8BNTGYW0BCHQ9BM",
+  "cls": "StaticMeshActor",
+  "label": "SM_BOOK_obj",
+  "folder": "None",
+  "loc": [
+   644.5583,
+   933.997,
+   79.4814
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -62.2917
+  ],
+  "scale": [
+   5.0611,
+   5.0611,
+   5.0611
+  ],
+  "mesh": "/Game/Project/Props/Books/Meshes/SM_BOOK_obj.SM_BOOK_obj",
+  "mats": [
+   "/Game/Project/Props/Books/Materials/MI_DefaultMaterial_TwoSided.MI_DefaultMaterial_TwoSided"
+  ]
+ },
+ {
+  "f": "ECK555HIHZ",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/0/EZ/ECK555HIHZ91R1YHC5QSVL",
+  "cls": "StaticMeshActor",
+  "label": "Object_121",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_5.SM_Object_5",
+  "mats": []
+ },
+ {
+  "f": "JQUG64X4J3",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/D1/JQUG64X4J332MIYT1HB7XZ",
+  "cls": "StaticMeshActor",
+  "label": "Object_120",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_4.SM_Object_4",
+  "mats": []
+ },
+ {
+  "f": "MOUQWYEUP6",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/0I/MOUQWYEUP6SCC9P7RVPLY3",
+  "cls": "StaticMeshActor",
+  "label": "Object_128",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_12.SM_Object_12",
+  "mats": []
+ },
+ {
+  "f": "2DTX77AVCE",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/8N/2DTX77AVCE9991OPTNBYHY",
+  "cls": "StaticMeshActor",
+  "label": "Object_119",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_3_v2.SM_Object_3_v2",
+  "mats": []
+ },
+ {
+  "f": "ARE9VYOUKS",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/NL/ARE9VYOUKS6MHCQ7LVZG0F",
+  "cls": "StaticMeshActor",
+  "label": "Object_126",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_10.SM_Object_10",
+  "mats": []
+ },
+ {
+  "f": "8WL3EWCLZD",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/1A/8WL3EWCLZDKHCK8TPN60EJ",
+  "cls": "StaticMeshActor",
+  "label": "Object_136",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_13.SM_Object_13",
+  "mats": []
+ },
+ {
+  "f": "4F06SARXMA",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/HY/4F06SARXMAIZX7W7TKGF7K",
+  "cls": "StaticMeshActor",
+  "label": "Object_123",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_7_v2.SM_Object_7_v2",
+  "mats": []
+ },
+ {
+  "f": "8F0Q1SOIXI",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/K3/8F0Q1SOIXI4UVFGRRW760B",
+  "cls": "StaticMeshActor",
+  "label": "Object_141",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_18.SM_Object_18",
+  "mats": []
+ },
+ {
+  "f": "95YGPXOIE4",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/FM/95YGPXOIE4LQXAMOGDJZ2F",
+  "cls": "StaticMeshActor",
+  "label": "Object_125",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_9_v2.SM_Object_9_v2",
+  "mats": []
+ },
+ {
+  "f": "SNN0QCCEPV",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/PB/SNN0QCCEPV7PSCEFIQCQPC",
+  "cls": "StaticMeshActor",
+  "label": "Object_140",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_17.SM_Object_17",
+  "mats": []
+ },
+ {
+  "f": "NAENHYGML4",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/HK/NAENHYGML4JWBAWIA2Q1LP",
+  "cls": "StaticMeshActor",
+  "label": "Object_138",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_15.SM_Object_15",
+  "mats": []
+ },
+ {
+  "f": "OTON5FD63Z",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/I9/OTON5FD63Z5SV8TSSXA9R8",
+  "cls": "StaticMeshActor",
+  "label": "Object_127",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_11_v2.SM_Object_11_v2",
+  "mats": []
+ },
+ {
+  "f": "N2G8LTUP2Z",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/P0/N2G8LTUP2ZBFX0J43OHZMV",
+  "cls": "StaticMeshActor",
+  "label": "Object_124",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_8_v2.SM_Object_8_v2",
+  "mats": []
+ },
+ {
+  "f": "XW7S4FA55Y",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/RV/XW7S4FA55YXQTBMEXF50F3",
+  "cls": "StaticMeshActor",
+  "label": "Object_139",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_16.SM_Object_16",
+  "mats": []
+ },
+ {
+  "f": "JGZ1WDPJ4M",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/F4/JGZ1WDPJ4MQRSZ8E1UB7VY",
+  "cls": "StaticMeshActor",
+  "label": "Object_122",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_6_v3.SM_Object_6_v3",
+  "mats": []
+ },
+ {
+  "f": "32HOXLKWU8",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/TC/32HOXLKWU8UGTZBJIM6LVU",
+  "cls": "StaticMeshActor",
+  "label": "Object_137",
+  "folder": "None",
+  "loc": [
+   634.502,
+   834.181,
+   79.7465
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   -170.0169
+  ],
+  "scale": [
+   0.0467,
+   0.0467,
+   0.0467
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_14.SM_Object_14",
+  "mats": []
+ },
+ {
+  "f": "AY9AM47XEL",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/ST/AY9AM47XEL1M78PTA2M9P6",
+  "cls": "StaticMeshActor",
+  "label": "dining_tools3",
+  "folder": "None",
+  "loc": [
+   635.8282,
+   803.387,
+   79.8229
+  ],
+  "rot": [
+   -181.146,
+   10.7624,
+   -40.2853
+  ],
+  "scale": [
+   0.0117,
+   0.0117,
+   0.0117
+  ],
+  "mesh": "/Game/Project/Props/Tableware/Meshes/SM_dining_tools.SM_dining_tools",
+  "mats": []
+ },
+ {
+  "f": "Q6HQZ07IXP",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/4Q/Q6HQZ07IXPTZEHDD7QHF7D",
+  "cls": "StaticMeshActor",
+  "label": "Object_2",
+  "folder": "None",
+  "loc": [
+   699.5594,
+   821.0875,
+   80.2201
+  ],
+  "rot": [
+   -14.0076,
+   11.577,
+   141.9973
+  ],
+  "scale": [
+   0.002,
+   0.002,
+   0.002
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_2_v7.SM_Object_2_v7",
+  "mats": []
+ },
+ {
+  "f": "RB1CQ4JRI9",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/YH/RB1CQ4JRI9POSJAULZ3YHN",
+  "cls": "StaticMeshActor",
+  "label": "1942_206_b_box_with_ink_cakes_lid",
+  "folder": "None",
+  "loc": [
+   703.8693,
+   849.4766,
+   84.8388
+  ],
+  "rot": [
+   -88.2616,
+   0.4041,
+   -9.4377
+  ],
+  "scale": [
+   0.3203,
+   0.3203,
+   0.3203
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_1942_206_b_box_with_ink_cakes_lid.SM_1942_206_b_box_with_ink_cakes_lid",
+  "mats": []
+ },
+ {
+  "f": "0P53E84Y1L",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/H4/0P53E84Y1LXSRSNX4VZHQE",
+  "cls": "StaticMeshActor",
+  "label": "Object_132",
+  "folder": "None",
+  "loc": [
+   679.1432,
+   922.6427,
+   85.1415
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -187.7018
+  ],
+  "scale": [
+   0.0033,
+   0.0033,
+   0.0033
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_9.SM_Object_9",
+  "mats": []
+ },
+ {
+  "f": "HF04DO62QB",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/3S/HF04DO62QB5IA8XOKZ41D5",
+  "cls": "StaticMeshActor",
+  "label": "Object_133",
+  "folder": "None",
+  "loc": [
+   679.1432,
+   922.6427,
+   85.1415
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -187.7018
+  ],
+  "scale": [
+   0.0033,
+   0.0033,
+   0.0033
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_11.SM_Object_11",
+  "mats": []
+ },
+ {
+  "f": "JXN2BCJ4Q3",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/LA/JXN2BCJ4Q3BE8SNB0EJD4V",
+  "cls": "StaticMeshActor",
+  "label": "Object_134",
+  "folder": "None",
+  "loc": [
+   679.1432,
+   922.6427,
+   85.1415
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -187.7018
+  ],
+  "scale": [
+   0.0033,
+   0.0033,
+   0.0033
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_13_v2.SM_Object_13_v2",
+  "mats": []
+ },
+ {
+  "f": "2FSR9GHG6S",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/3V/2FSR9GHG6SI4E2NKTR20Y4",
+  "cls": "StaticMeshActor",
+  "label": "Object_130",
+  "folder": "None",
+  "loc": [
+   679.1432,
+   922.6427,
+   85.1415
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -187.7018
+  ],
+  "scale": [
+   0.0033,
+   0.0033,
+   0.0033
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_6_v2.SM_Object_6_v2",
+  "mats": []
+ },
+ {
+  "f": "BQED2TWTBA",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/DK/BQED2TWTBAOM6O6TSAM9ID",
+  "cls": "StaticMeshActor",
+  "label": "Object_135",
+  "folder": "None",
+  "loc": [
+   679.1432,
+   922.6427,
+   85.1415
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -187.7018
+  ],
+  "scale": [
+   0.0033,
+   0.0033,
+   0.0033
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_4_v4.SM_Object_4_v4",
+  "mats": []
+ },
+ {
+  "f": "A5BHZK6U0C",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/OG/A5BHZK6U0CFHXXLKTART4B",
+  "cls": "StaticMeshActor",
+  "label": "Object_131",
+  "folder": "None",
+  "loc": [
+   679.1432,
+   922.6427,
+   85.1415
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -187.7018
+  ],
+  "scale": [
+   0.0033,
+   0.0033,
+   0.0033
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_8.SM_Object_8",
+  "mats": []
+ },
+ {
+  "f": "N1POYU9LVC",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/85/N1POYU9LVCEMPQUI8Y7Q8K",
+  "cls": "StaticMeshActor",
+  "label": "Object_3",
+  "folder": "None",
+  "loc": [
+   688.9552,
+   899.7259,
+   85.1504
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.001,
+   0.001,
+   0.001
+  ],
+  "mesh": "/Game/Project/Props/Misc/Meshes/SM_Object_2_v3.SM_Object_2_v3",
+  "mats": []
+ },
+ {
+  "f": "DWI15OLDZQ",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/ZM/DWI15OLDZQQNZOB2UO80MF",
+  "cls": "StaticMeshActor",
+  "label": "SM_compo_obj",
+  "folder": "None",
+  "loc": [
+   634.7153,
+   894.9084,
+   86.0621
+  ],
+  "rot": [
+   -31.8092,
+   -10.426,
+   34.4503
+  ],
+  "scale": [
+   1.579,
+   1.579,
+   1.579
+  ],
+  "mesh": "/Game/Project/Props/Fan/Meshes/SM_compo_obj.SM_compo_obj",
+  "mats": [
+   "/Game/Project/Props/Fan/Materials/MI_veer_TwoSided.MI_veer_TwoSided",
+   "/Game/Project/Props/Fan/Materials/MI_glav2_TwoSided.MI_glav2_TwoSided",
+   "/Game/Project/Props/Fan/Materials/MI_glav_TwoSided.MI_glav_TwoSided",
+   "/Game/Project/Props/Fan/Materials/MI_d_TwoSided.MI_d_TwoSided"
+  ]
+ },
+ {
+  "f": "IWH9AXAV3R",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/W5/IWH9AXAV3RO43UFLYJS5X4",
+  "cls": "StaticMeshActor",
+  "label": "colombe_ouverte",
+  "folder": "None",
+  "loc": [
+   686.7812,
+   892.8647,
+   88.2702
+  ],
+  "rot": [
+   68.9268,
+   23.4386,
+   57.9488
+  ],
+  "scale": [
+   0.1554,
+   0.1554,
+   0.1554
+  ],
+  "mesh": "/Game/Project/Props/Dove/Meshes/SM_colombe_ouverte.SM_colombe_ouverte",
+  "mats": []
+ },
+ {
+  "f": "B79UKQGCTR",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/52/B79UKQGCTRO3E704FU3O6D",
+  "cls": "StaticMeshActor",
+  "label": "SM__22_obj",
+  "folder": "None",
+  "loc": [
+   666.8399,
+   869.7215,
+   101.1533
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   25.9925
+  ],
+  "scale": [
+   23.0898,
+   23.0898,
+   23.0898
+  ],
+  "mesh": "/Game/Project/Props/Candlestick/Meshes/SM_22_obj.SM_22_obj",
+  "mats": [
+   "/Game/Project/Props/Candlestick/Materials/MI_DefaultMaterial_TwoSided.MI_DefaultMaterial_TwoSided"
+  ]
+ },
+ {
+  "f": "VRVOC2A5D7",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/MN/VRVOC2A5D7OAXF7FF731DS",
+  "cls": "StaticMeshActor",
+  "label": "SM__22_obj3",
+  "folder": "None",
+  "loc": [
+   689.3973,
+   811.8466,
+   101.1545
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   51.4466
+  ],
+  "scale": [
+   23.0898,
+   23.0898,
+   23.0898
+  ],
+  "mesh": "/Game/Project/Props/Candlestick/Meshes/SM_22_obj.SM_22_obj",
+  "mats": [
+   "/Game/Project/Props/Candlestick/Materials/MI_DefaultMaterial_TwoSided.MI_DefaultMaterial_TwoSided"
+  ]
+ },
+ {
+  "f": "Y04O8JQI3J",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/GM/Y04O8JQI3J3B66QDYXPGIZ",
+  "cls": "StaticMeshActor",
+  "label": "SM__22_obj2",
+  "folder": "None",
+  "loc": [
+   693.0564,
+   923.9358,
+   101.1533
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   62.9358
+  ],
+  "scale": [
+   23.0898,
+   23.0898,
+   23.0898
+  ],
+  "mesh": "/Game/Project/Props/Candlestick/Meshes/SM_22_obj.SM_22_obj",
+  "mats": [
+   "/Game/Project/Props/Candlestick/Materials/MI_DefaultMaterial_TwoSided.MI_DefaultMaterial_TwoSided"
+  ]
+ },
+ {
+  "f": "3RTXAQ92GA",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/L9/3RTXAQ92GA4SV3B3TFJMQP",
+  "cls": "GroupActor",
+  "label": "GroupActor",
+  "folder": "None",
+  "loc": [
+   629.5249,
+   820.1383,
+   103.4328
+  ],
+  "rot": [
+   90.0,
+   0.0,
+   189.9831
+  ],
+  "scale": [
+   0.9875,
+   0.9875,
+   0.9875
+  ]
+ },
+ {
+  "f": "UI1AEAUDB6",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/Q3/UI1AEAUDB6HTXT3AIFJ0RU",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane9",
+  "folder": "None",
+  "loc": [
+   87.5994,
+   165.8915,
+   -14.8682
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -2.3808
+  ],
+  "scale": [
+   0.8385,
+   0.8385,
+   0.8385
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane9.SM_listiki_Plane9",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial2.NewMaterial2"
+  ]
+ },
+ {
+  "f": "D16N6E50A2",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/SH/D16N6E50A27T0PWLTULYA8",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane4",
+  "folder": "None",
+  "loc": [
+   96.7669,
+   121.823,
+   -18.9959
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.8671,
+   0.8671,
+   0.8671
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane4.SM_listiki_Plane4",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial.NewMaterial"
+  ]
+ },
+ {
+  "f": "VNWBTZLQBH",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/GD/VNWBTZLQBHI4T3UQUFUUMN",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane13",
+  "folder": "None",
+  "loc": [
+   1485.1178,
+   1392.8242,
+   -18.8855
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -206.6598
+  ],
+  "scale": [
+   0.8671,
+   0.8671,
+   0.8671
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane4.SM_listiki_Plane4",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial.NewMaterial"
+  ]
+ },
+ {
+  "f": "YGJGIWGUNB",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/HX/YGJGIWGUNBGBXI2ZQP03HN",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane3",
+  "folder": "None",
+  "loc": [
+   169.9317,
+   195.9592,
+   -7.9535
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.7481,
+   0.7692,
+   0.7692
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane3.SM_listiki_Plane3",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial3.NewMaterial3"
+  ]
+ },
+ {
+  "f": "3XMJGBG140",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/RX/3XMJGBG140ANN4VSA2AT7P",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane2",
+  "folder": "None",
+  "loc": [
+   -50.0866,
+   153.8113,
+   -22.7409
+  ],
+  "rot": [
+   0.1437,
+   1.0154,
+   0.1601
+  ],
+  "scale": [
+   1.0603,
+   0.8094,
+   0.8094
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane2.SM_listiki_Plane2",
+  "mats": [
+   "/Game/Project/Props/Candlestick/Materials/M_listik.M_listik"
+  ]
+ },
+ {
+  "f": "ZETJ6D2GI6",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/HT/ZETJ6D2GI6T6BDQ5V48UVZ",
+  "cls": "StaticMeshActor",
+  "label": "GLOVEkill",
+  "folder": "None",
+  "loc": [
+   -8.9581,
+   26.3221,
+   -30.7691
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "/Game/Project/Props/Gloves/Meshes/SM_GLOVEkill.SM_GLOVEkill",
+  "mats": []
+ },
+ {
+  "f": "CB88BQB568",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/XM/CB88BQB568REESJOAT1V95",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane5",
+  "folder": "None",
+  "loc": [
+   202.4852,
+   262.7424,
+   -0.2102
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.6996,
+   0.6996,
+   0.6996
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane5.SM_listiki_Plane5",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial.NewMaterial"
+  ]
+ },
+ {
+  "f": "99GZCJ5VFB",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/3/KU/99GZCJ5VFBH5RKUDD7F9VN",
+  "cls": "StaticMeshActor",
+  "label": "mesh2",
+  "folder": "None",
+  "loc": [
+   0.0,
+   0.0,
+   -1.0874
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "/Game/Project/Props/Gloves/Meshes/SM_mesh2.SM_mesh2",
+  "mats": []
+ },
+ {
+  "f": "225FAGRDG8",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/EB/225FAGRDG86GLNLHAQOFI5",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane8",
+  "folder": "None",
+  "loc": [
+   202.4852,
+   258.2245,
+   0.1186
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.6996,
+   0.6996,
+   0.6996
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane8.SM_listiki_Plane8",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial.NewMaterial"
+  ]
+ },
+ {
+  "f": "593KQ783HO",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/23/593KQ783HO2TDEENC2MXS0",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane11",
+  "folder": "None",
+  "loc": [
+   203.1887,
+   263.4764,
+   0.1169
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.6996,
+   0.6996,
+   0.6996
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane11.SM_listiki_Plane11",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial6.NewMaterial6"
+  ]
+ },
+ {
+  "f": "L1SIBBVSD2",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/1S/L1SIBBVSD2VD6N9G4N3C95",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane",
+  "folder": "None",
+  "loc": [
+   104.6734,
+   174.0389,
+   -10.852
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.7935,
+   0.7935,
+   0.7935
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane.SM_listiki_Plane",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial5.NewMaterial5"
+  ]
+ },
+ {
+  "f": "8QLZ1225NA",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/O8/8QLZ1225NAR63GP850ZDEH",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane7",
+  "folder": "None",
+  "loc": [
+   202.4852,
+   258.2245,
+   0.3003
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.6996,
+   0.6996,
+   0.6996
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane7.SM_listiki_Plane7",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial.NewMaterial"
+  ]
+ },
+ {
+  "f": "IM4EZTEUX2",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/QE/IM4EZTEUX23BNJCF6VRZNJ",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane12",
+  "folder": "None",
+  "loc": [
+   -1.6791,
+   -0.6815,
+   13.5667
+  ],
+  "rot": [
+   0.3976,
+   -0.9027,
+   -0.0063
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane12.SM_listiki_Plane12",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial2.NewMaterial2"
+  ]
+ },
+ {
+  "f": "KR49RI5YYW",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/DU/KR49RI5YYW75H9CBI8Q4IM",
+  "cls": "StaticMeshActor",
+  "label": "listiki_Plane6",
+  "folder": "None",
+  "loc": [
+   -83.2516,
+   897.476,
+   0.1186
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -53.7871
+  ],
+  "scale": [
+   0.6996,
+   0.6996,
+   0.6996
+  ],
+  "mesh": "/Game/Project/Foliage/Leaves/Meshes/SM_listiki_Plane6.SM_listiki_Plane6",
+  "mats": [
+   "/Game/HorrorNotes/Mesh/NewMaterial1.NewMaterial1"
+  ]
+ },
+ {
+  "f": "FNWUGLD08E",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/I9/FNWUGLD08EGBWWOABPTCCU",
+  "cls": "GroupActor",
+  "label": "GroupActor",
+  "folder": "None",
+  "loc": [
+   681.6837,
+   939.4631,
+   115.3496
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   -187.7018
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "f": "FHVDHH2G1C",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/EF/FHVDHH2G1C8NJC5OO4705Y",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial60",
+  "folder": "None",
+  "loc": [
+   685.3644,
+   806.9647,
+   121.5034
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   25.4541
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.0926
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "FO9XROT5CN",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/LT/FO9XROT5CN1K164IOFJE71",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial59",
+  "folder": "None",
+  "loc": [
+   693.3541,
+   816.8543,
+   122.8238
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   51.4466
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1334
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "C8MLBG9EAR",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/CY/C8MLBG9EARTU2VHQ7J3DIF",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial56",
+  "folder": "None",
+  "loc": [
+   694.4537,
+   807.8393,
+   124.181
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   51.4466
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1629
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "3XDP1WBX89",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/MG/3XDP1WBX89FJSD14VRPS0M",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial58",
+  "folder": "None",
+  "loc": [
+   684.3139,
+   815.9203,
+   124.4859
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   51.4466
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1714
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "9CLDI9K4ZX",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/GT/9CLDI9K4ZX1ELVY71G1185",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial48",
+  "folder": "None",
+  "loc": [
+   664.0008,
+   875.5845,
+   125.0587
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   25.9925
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "M32YE4LQVO",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/1/I3/M32YE4LQVO50N39FZGNNX2",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial54",
+  "folder": "None",
+  "loc": [
+   695.9365,
+   929.6313,
+   125.0587
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   62.9358
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "55GY92MBV4",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/Z4/55GY92MBV4XQX9BL7ASG08",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial49",
+  "folder": "None",
+  "loc": [
+   672.5649,
+   872.5425,
+   125.0587
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   25.9925
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "YTHAN7AR4R",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/VN/YTHAN7AR4RXA64ZYDPVMSP",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial40",
+  "folder": "None",
+  "loc": [
+   669.6832,
+   863.93,
+   125.0587
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   25.9925
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "EM8MXQ3RV2",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/BE/EM8MXQ3RV2ZV0X5ZDOLLO0",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial53",
+  "folder": "None",
+  "loc": [
+   687.2635,
+   926.9153,
+   125.0587
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   62.9358
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "W86FKT6DS3",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/A/QB/W86FKT6DS3DCAY0E1B4YS3",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial51",
+  "folder": "None",
+  "loc": [
+   698.8097,
+   921.016,
+   125.0587
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   62.9358
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "92ASGTAZQ2",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/98/92ASGTAZQ2H7U6IYNLEOPQ",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial50",
+  "folder": "None",
+  "loc": [
+   661.0812,
+   866.823,
+   125.1915
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "OPJP3QOMRU",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/5W/OPJP3QOMRUOIAWO15VRL1V",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial55",
+  "folder": "None",
+  "loc": [
+   690.0767,
+   918.3484,
+   125.1915
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   36.9433
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.1929
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "G8RNMQP2TJ",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/4C/G8RNMQP2TJAMMYL3B7X99Z",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt15",
+  "folder": "None",
+  "loc": [
+   685.4821,
+   806.7095,
+   129.8112
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.5095,
+   0.5095,
+   0.5095
+  ],
+  "template": null
+ },
+ {
+  "f": "GUY0637LN8",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/0G/GUY0637LN8B0EF7Z4CEWYB",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial57",
+  "folder": "None",
+  "loc": [
+   689.426,
+   811.8462,
+   132.318
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   51.4466
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.2316
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "WQIL6JJD9J",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/5/WA/WQIL6JJD9JPLKDWDCSD61V",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial52",
+  "folder": "None",
+  "loc": [
+   693.0847,
+   923.9411,
+   133.5214
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   62.9358
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.2708
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "XNIQ2WDK0L",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/MB/XNIQ2WDK0LQE69XVZY4JWQ",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt12",
+  "folder": "None",
+  "loc": [
+   693.479,
+   816.9726,
+   134.7225
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4646,
+   0.4646,
+   0.4646
+  ],
+  "template": null
+ },
+ {
+  "f": "NGD3TMXPRG",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/SV/NGD3TMXPRGBRW8U515JXHC",
+  "cls": "StaticMeshActor",
+  "label": "defaultMaterial39",
+  "folder": "None",
+  "loc": [
+   666.8657,
+   869.7087,
+   135.9908
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   25.9925
+  ],
+  "scale": [
+   0.0739,
+   0.0782,
+   0.3315
+  ],
+  "mesh": "/Game/M5VFXVOL2/Niagara/defaultMaterial1.defaultMaterial1",
+  "mats": []
+ },
+ {
+  "f": "I7WRZ6GJZ8",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/8/MO/I7WRZ6GJZ88JK4QP4CVCHC",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt13",
+  "folder": "None",
+  "loc": [
+   694.5517,
+   807.9911,
+   138.6747
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4221,
+   0.4221,
+   0.4221
+  ],
+  "template": null
+ },
+ {
+  "f": "ZJONGH5I79",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/7/9O/ZJONGH5I79JNNF0B7M6CZC",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt14",
+  "folder": "None",
+  "loc": [
+   684.3215,
+   815.9177,
+   139.8625
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4458,
+   0.4458,
+   0.4458
+  ],
+  "template": null
+ },
+ {
+  "f": "I2GLWI3EHP",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/ET/I2GLWI3EHPJ4YDESB36QAC",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt23",
+  "folder": "None",
+  "loc": [
+   669.8186,
+   863.9908,
+   142.2803
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.5756,
+   0.5756,
+   0.5756
+  ],
+  "template": null
+ },
+ {
+  "f": "7J1VEQLGSW",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/3Y/7J1VEQLGSWV6AHH58BESEY",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt19",
+  "folder": "None",
+  "loc": [
+   687.5742,
+   927.1218,
+   142.3024
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4189,
+   0.4189,
+   0.4189
+  ],
+  "template": null
+ },
+ {
+  "f": "VV9WJ9CRSG",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/JE/VV9WJ9CRSGNH1V12RTTDMY",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt35",
+  "folder": "None",
+  "loc": [
+   663.9892,
+   875.7776,
+   142.3186
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4563,
+   0.4563,
+   -1.2791
+  ],
+  "template": null
+ },
+ {
+  "f": "RYN1AROXHT",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/1N/RYN1AROXHTYG7WP1H5TCDE",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt18",
+  "folder": "None",
+  "loc": [
+   695.9181,
+   929.6836,
+   142.3171
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.3169,
+   0.3169,
+   0.3169
+  ],
+  "template": null
+ },
+ {
+  "f": "MKIOOO7W2W",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/B/HK/MKIOOO7W2WK3PVUG6IPGN7",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt34",
+  "folder": "None",
+  "loc": [
+   672.5972,
+   872.5101,
+   142.3402
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.5433,
+   0.5433,
+   0.5433
+  ],
+  "template": null
+ },
+ {
+  "f": "OZQFHBN4I2",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/6G/OZQFHBN4I24E0MATZG81VP",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt36",
+  "folder": "None",
+  "loc": [
+   660.924,
+   866.8135,
+   142.5567
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4845,
+   0.4845,
+   0.4845
+  ],
+  "template": null
+ },
+ {
+  "f": "9LYPRLIPFR",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/9/B3/9LYPRLIPFR36YN8FUHWTEN",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt17",
+  "folder": "None",
+  "loc": [
+   698.8628,
+   921.0386,
+   142.5647
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4596,
+   0.4596,
+   0.4596
+  ],
+  "template": null
+ },
+ {
+  "f": "85ZDKXB14X",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/4/HI/85ZDKXB14XW743PH49L4NN",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt20",
+  "folder": "None",
+  "loc": [
+   689.766,
+   918.1912,
+   143.0676
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.3967,
+   0.3967,
+   0.3967
+  ],
+  "template": null
+ },
+ {
+  "f": "R79UZ0IKKI",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/D/XV/R79UZ0IKKICJSEHY99K2YV",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt16",
+  "folder": "None",
+  "loc": [
+   689.5219,
+   811.6033,
+   153.1226
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4502,
+   0.4502,
+   0.4502
+  ],
+  "template": null
+ },
+ {
+  "f": "CGZ5QORE7X",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/C/6L/CGZ5QORE7X2AHPT3B6GZFS",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt21",
+  "folder": "None",
+  "loc": [
+   694.1254,
+   923.6545,
+   158.9074
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4189,
+   0.4189,
+   0.4189
+  ],
+  "template": null
+ },
+ {
+  "f": "X8KCBGG5WR",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/6/53/X8KCBGG5WRBV9Y0VJNSJEI",
+  "cls": "Emitter",
+  "label": "0_CandleFire_pt22",
+  "folder": "None",
+  "loc": [
+   666.9407,
+   868.6183,
+   166.9857
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   0.4194,
+   0.4194,
+   0.4194
+  ],
+  "template": null
+ },
+ {
+  "f": "PQWFK4AAB5",
+  "pkg": "/Game/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/2/9Q/PQWFK4AAB5I61COJZ79K7P",
+  "cls": "PointLight",
+  "label": "Practical_TableCandles",
+  "folder": "None",
+  "loc": [
+   649.1159,
+   855.88,
+   168.8638
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "light": [
+   8.0,
+   "<LightUnits.CANDELAS: 1>",
+   900.0
+  ]
+ }
+]

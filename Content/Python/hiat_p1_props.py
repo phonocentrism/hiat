@@ -21,9 +21,8 @@ def kit(folder, loc, yaw, scale, label, skip=()):
         if isinstance(o, unreal.StaticMesh) and not any(s in p for s in skip):
             put(o, loc, yaw, scale, label + "_" + p.split(".")[-1].replace("SM_", ""), "Props/" + label)
 
-# Wolf-leg table, centre of the room under where a chandelier will hang. 0.065 -> ~157 x 80 x 79 cm.
-S = 0.065
-kit("/Game/Project/Props/Table/Meshes", (1040, 900, 24.6 * S), 0, S, "WolfTable")
+# The room-centre table is the low oriental sitting table now, with the old still life and Crow_0 on it
+# (hiat_p5_table.py, tag HIAT_TABLE). The wolf-leg table kit (/Game/Project/Props/Table) is kept but no longer placed.
 
 # Noir four-poster (SourceArt/Bed/noir_bed.py in Blender), head against the west wall, centred on the room's depth.
 fr = unreal.load_asset("/Game/Hiat/Props/Bed/NoirBed_SM_NoirBed_Frame")
@@ -51,11 +50,11 @@ cv = put(cube, (1040, 254, 350), 0, 1.0, "Painting_Canvas", "Props/Painting")
 cv.set_actor_scale3d(unreal.Vector(3.0, 0.02, 2.55))
 cv.static_mesh_component.set_material(0, unreal.load_asset("/Game/Project/Architecture/Room/Materials/M_DarkPlaster"))
 
-# Crows: one on the table, two on the window sills, idling.
+# Crows: two on the window sills, idling. Crow_0 sits on the oriental table and is placed by hiat_p5_table.py.
 crow = unreal.load_asset("/Game/AnimalVarietyPack/Crow/Meshes/SK_Crow")
 anims = ["/Game/AnimalVarietyPack/Crow/Animations/ANIM_Crow_IdleLookAround", "/Game/AnimalVarietyPack/Crow/Animations/ANIM_Crow_IdleScratchWing", "/Game/AnimalVarietyPack/Crow/Animations/ANIM_Crow_IdleStretchWings"]
-spots = [((1000, 880, 80), 200), ((560, 1555, 72), 260), ((1520, 1555, 72), 300)]
-for i, (loc, yaw) in enumerate(spots):
+spots = [(1, (560, 1555, 72), 260), (2, (1520, 1555, 72), 300)]
+for i, loc, yaw in spots:
     a = put(crow, loc, yaw, 0.45, "Crow_%d" % i, "Creatures/Crows")
     sk = a.skeletal_mesh_component
     sk.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)

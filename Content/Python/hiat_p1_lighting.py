@@ -29,25 +29,8 @@ for i, x in enumerate((560.0, 1040.0, 1520.0), start=1):
         c.set_editor_property("source_width", 220.0); c.set_editor_property("source_height", 560.0)
         log["window_%d" % i] = x
 
-# candlestick on the wolf-leg table carrying the hero flame (gaze candle) and its practical light
-TOP, CX, CY, S = 80.8, 1005.0, 905.0, 13.0
-cs = unreal.load_asset("/Game/Project/Props/Candlestick/Meshes/SM_22_obj1")
-bb = cs.get_bounding_box()
-stick = eas.spawn_actor_from_object(cs, V(CX, CY, TOP - bb.min.z * S), R(0, 0, 0))
-stick.set_actor_scale3d(V(S, S, S)); tagit(stick, "Table_Candlestick", "Props/Table")
-tip = TOP + (bb.max.z - bb.min.z) * S
-fl = by.get("FX_CandleFlame_Hero")
-if fl:
-    fl.modify()
-    fl.set_actor_location(V(CX, CY, tip + 1.0), False, False)
-    for comp in fl.get_components_by_class(unreal.StaticMeshComponent):
-        if comp.get_name() == "GlowCard":  # the glow shell read as a glass egg around the flame, even scaled down:
-            comp.modify()                  # hidden; the flame card, the practical light and bloom carry the candle
-            comp.set_visibility(False)
-pl = by.get("Practical_TableCandles")
-if pl:
-    pl.modify(); pl.set_actor_location(V(CX, CY, tip + 4.0), False, False)
-log["candle_tip"] = round(tip, 1)
+# The table candles, the hero flame (FX_CandleFlame_Hero, on the centre candelabra) and Practical_TableCandles are
+# placed by hiat_p5_table.py on the oriental table; the wolf-leg table's candlestick is gone.
 
 # embers into the fireplace on the east wall (hiat_p1_fireplace.py: wall plane X 1878, front X ~1831, centred Y 895)
 em = by.get("Practical_FireplaceEmbers")

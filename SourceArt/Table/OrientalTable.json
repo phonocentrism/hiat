@@ -1,0 +1,57 @@
+{
+ "top_m": 0.35,
+ "size_m": [
+  2.6,
+  1.5
+ ],
+ "perimeter_m": 6.557,
+ "seats_ue": [
+  {
+   "x_cm": -168.0,
+   "y_cm": -0.0,
+   "yaw": -0.0,
+   "head": true
+  },
+  {
+   "x_cm": -72.0,
+   "y_cm": -102.1,
+   "yaw": -107.7,
+   "head": false
+  },
+  {
+   "x_cm": 0.0,
+   "y_cm": -113.0,
+   "yaw": -90.0,
+   "head": false
+  },
+  {
+   "x_cm": 72.0,
+   "y_cm": -102.1,
+   "yaw": -72.3,
+   "head": false
+  },
+  {
+   "x_cm": -72.0,
+   "y_cm": 102.1,
+   "yaw": 107.7,
+   "head": false
+  },
+  {
+   "x_cm": 0.0,
+   "y_cm": 113.0,
+   "yaw": 90.0,
+   "head": false
+  },
+  {
+   "x_cm": 72.0,
+   "y_cm": 102.1,
+   "yaw": 72.3,
+   "head": false
+  }
+ ],
+ "faces": {
+  "table": 20647,
+  "runner": 15600,
+  "cushion": 3156
+ }
+}
